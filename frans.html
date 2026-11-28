@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oefentoets Frans – Woordenlijsten A, B, E &amp; F</title>
+  <!-- Tailwind CSS voor responsieve, moderne vormgeving -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    /* Vloeiende animatie voor feedbackkaart */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-feedback {
+      animation: fadeSlideIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen py-5 px-3 sm:py-8 sm:px-6 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <div class="max-w-3xl mx-auto space-y-4 sm:space-y-5">
+
+    <!-- Koptekst -->
+    <header class="text-center px-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-2">
+        Invul-oefentoets Frans
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+        Woordenlijsten A, B, E &amp; F
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">
+        Lijsten A, B &amp; E: <span class="font-semibold text-slate-800">Frans &harr; Nederlands</span> &bull; Lijst F: <span class="font-semibold text-slate-800">alleen Frans &rarr; Nederlands</span>
+      </p>
+    </header>
+
+    <!-- Filterpaneel -->
+    <section aria-label="Filters" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+      <!-- Filter 1: Lijst -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 sm:w-24 shrink-0">Lijst:</span>
+        <div id="listFilters" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" data-list="ALL" class="filter-chip active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm">
+            Alles (177)
+          </button>
+          <button type="button" data-list="A" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Lijst A (56)
+          </button>
+          <button type="button" data-list="B" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Lijst B (46)
+          </button>
+          <button type="button" data-list="E" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Lijst E (50)
+          </button>
+          <button type="button" data-list="F" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Lijst F (25)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter 2: Onderdeel -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 sm:w-24 shrink-0">Onderdeel:</span>
+        <div id="typeFilters" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" data-type="ALL" class="filter-chip active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm">
+            Woorden &amp; Zinnen
+          </button>
+          <button type="button" data-type="woord" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Alleen woorden
+          </button>
+          <button type="button" data-type="zin" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Alleen zinnen
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter 3: Volgorde -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 sm:w-24 shrink-0">Volgorde:</span>
+        <div id="orderFilters" class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button type="button" data-order="SHUFFLE" class="filter-chip active px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-blue-600 text-white border-blue-600 shadow-sm">
+            Door elkaar
+          </button>
+          <button type="button" data-order="SEQUENTIAL" class="filter-chip px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50">
+            Op volgorde
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voortgang & Live Score -->
+    <section id="progressSection" class="bg-white border border-slate-200 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span id="progressText" class="text-sm sm:text-base font-bold text-slate-800">
+          Vraag 1 van 177
+        </span>
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+          <span id="goodCount" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Goed: 0
+          </span>
+          <span id="badCount" class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+            Fout: 0
+          </span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="progressFill" class="h-full bg-blue-600 rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Hoofdkaart met Invulvraag -->
+    <main id="questionCard" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+      <!-- Badges -->
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span id="badgeList" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+          Lijst A
+        </span>
+        <span id="badgeType" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+          Woord
+        </span>
+        <span id="badgeDir" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+          Frans &rarr; Nederlands
+        </span>
+      </div>
+
+      <!-- Vraagstelling -->
+      <p id="promptLabel" class="text-xs sm:text-sm font-semibold text-slate-500 mb-1">
+        Vertaal naar het Nederlands:
+      </p>
+      <div id="promptWord" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-5 break-words leading-snug">
+        la glace
+      </div>
+
+      <!-- Klikbare Franse accentknoppen -->
+      <div id="accentBar" class="flex flex-wrap items-center gap-1.5 mb-2.5">
+        <span class="text-xs font-medium text-slate-500 mr-1">Franse accenten:</span>
+        <button type="button" data-char="é" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">é</button>
+        <button type="button" data-char="è" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">è</button>
+        <button type="button" data-char="ê" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">ê</button>
+        <button type="button" data-char="à" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">à</button>
+        <button type="button" data-char="ç" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">ç</button>
+        <button type="button" data-char="ô" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">ô</button>
+        <button type="button" data-char="û" class="accent-btn min-w-[38px] h-9 px-2.5 rounded-lg bg-slate-50 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-400 text-slate-800 font-semibold text-base transition-colors">û</button>
+      </div>
+
+      <!-- Tekstinvoerveld -->
+      <div>
+        <label for="answerInput" class="sr-only">Jouw antwoord</label>
+        <input
+          type="text"
+          id="answerInput"
+          placeholder="Typ hier je antwoord..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          class="w-full text-base sm:text-lg font-medium px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition-all"
+        />
+      </div>
+
+      <!-- Feedbackpaneel na controle -->
+      <div id="feedbackBox" class="hidden mt-4 p-4 rounded-xl border text-sm sm:text-base animate-feedback" role="status" aria-live="polite">
+        <div id="feedbackTitle" class="font-extrabold mb-0.5"></div>
+        <div id="feedbackDetail"></div>
+      </div>
+
+      <!-- Actieknoppen -->
+      <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 mt-5">
+        <button
+          type="button"
+          id="mainBtn"
+          class="flex-1 min-w-[180px] py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
+        >
+          Controleer
+        </button>
+        <button
+          type="button"
+          id="skipBtn"
+          class="py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm sm:text-base border border-slate-200 transition-colors cursor-pointer"
+        >
+          Weet ik niet
+        </button>
+        <button
+          type="button"
+          id="overrideBtn"
+          class="hidden py-3.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm sm:text-base border border-amber-300 transition-colors cursor-pointer"
+        >
+          Toch goed rekenen
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs text-slate-500 text-center sm:text-right">
+        Sneltoets: druk op <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-semibold">Enter</kbd> om te controleren en nogmaals op <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-semibold">Enter</kbd> voor de volgende vraag.
+      </p>
+    </main>
+
+    <!-- Eindscherm met cijfer & foutenoverzicht -->
+    <section id="summaryCard" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="text-center max-w-md mx-auto">
+        <div class="w-28 h-28 rounded-full bg-blue-50 border-4 border-blue-600 text-blue-700 flex flex-col items-center justify-center mx-auto mb-4 shadow-sm">
+          <span id="finalGrade" class="text-3xl font-extrabold leading-none">8,5</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider mt-1 text-blue-600">Cijfer</span>
+        </div>
+        <h2 id="summaryTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Klaar met de oefentoets!
+        </h2>
+        <p id="summarySubtitle" class="text-sm sm:text-base text-slate-600 mt-1.5">
+          Je had 0 van de 177 vragen goed (0%).
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mt-6">
+        <button
+          type="button"
+          id="retryWrongBtn"
+          class="py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
+        >
+          Oefen alleen fouten opnieuw
+        </button>
+        <button
+          type="button"
+          id="restartAllBtn"
+          class="py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 transition-colors cursor-pointer"
+        >
+          Opnieuw starten
+        </button>
+      </div>
+
+      <div id="mistakesSection" class="mt-8 pt-6 border-t border-slate-200">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
+          Overzicht van je fouten:
+        </h3>
+        <div id="mistakesContainer" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * Volledige dataset van alle 101 woorden en zinnen uit de lijsten A, B, E en F.
+     * - Lijst A: 20 woorden + 8 zinnen = 28 items (beide richtingen -> 56 vragen)
+     * - Lijst B: 20 woorden + 3 zinnen = 23 items (beide richtingen -> 46 vragen)
+     * - Lijst E: 20 woorden + 5 zinnen = 25 items (beide richtingen -> 50 vragen)
+     * - Lijst F: 20 woorden + 5 zinnen = 25 items (alleen Frans -> Nederlands -> 25 vragen)
+     * Totaal: 177 invulvragen.
+     */
+    const ITEMS = [
+      // ==================== LIJST A: WOORDEN (1 - 20) ====================
+      { id: 1, lijst: "A", type: "woord", fr: "la glace", nl: "het ijsje", acceptNl: ["het ijsje", "ijsje", "het ijs", "ijs"], acceptFr: ["la glace"], beideRichtingen: true },
+      { id: 2, lijst: "A", type: "woord", fr: "la table", nl: "de tafel", acceptNl: ["de tafel", "tafel"], acceptFr: ["la table"], beideRichtingen: true },
+      { id: 3, lijst: "A", type: "woord", fr: "le café", nl: "de koffie", acceptNl: ["de koffie", "koffie"], acceptFr: ["le café"], beideRichtingen: true },
+      { id: 4, lijst: "A", type: "woord", fr: "bon", nl: "lekker", acceptNl: ["lekker", "goed"], acceptFr: ["bon"], beideRichtingen: true },
+      { id: 5, lijst: "A", type: "woord", fr: "cher", nl: "duur", acceptNl: ["duur"], acceptFr: ["cher"], beideRichtingen: true },
+      { id: 6, lijst: "A", type: "woord", fr: "je prends", nl: "ik neem", acceptNl: ["ik neem"], acceptFr: ["je prends"], beideRichtingen: true },
+      { id: 7, lijst: "A", type: "woord", fr: "je voudrais", nl: "ik zou graag willen", acceptNl: ["ik zou graag willen", "ik wil graag"], acceptFr: ["je voudrais"], beideRichtingen: true },
+      { id: 8, lijst: "A", type: "woord", fr: "ça coute", nl: "het kost", acceptNl: ["het kost", "dat kost"], acceptFr: ["ça coute", "ça coûte"], beideRichtingen: true },
+      { id: 9, lijst: "A", type: "woord", fr: "tu peux", nl: "jij kunt", acceptNl: ["jij kunt", "je kunt", "jij kan", "je kan"], acceptFr: ["tu peux"], beideRichtingen: true },
+      { id: 10, lijst: "A", type: "woord", fr: "venir", nl: "komen", acceptNl: ["komen"], acceptFr: ["venir"], beideRichtingen: true },
+      { id: 11, lijst: "A", type: "woord", fr: "préférer", nl: "liever hebben", acceptNl: ["liever hebben", "verkiezen"], acceptFr: ["préférer"], beideRichtingen: true },
+      { id: 12, lijst: "A", type: "woord", fr: "détester", nl: "een hekel hebben aan", acceptNl: ["een hekel hebben aan", "haten"], acceptFr: ["détester"], beideRichtingen: true },
+      { id: 13, lijst: "A", type: "woord", fr: "adorer", nl: "dol zijn op", acceptNl: ["dol zijn op", "geweldig vinden"], acceptFr: ["adorer"], beideRichtingen: true },
+      { id: 14, lijst: "A", type: "woord", fr: "arriver", nl: "aankomen", acceptNl: ["aankomen"], acceptFr: ["arriver"], beideRichtingen: true },
+      { id: 15, lijst: "A", type: "woord", fr: "téléphoner", nl: "bellen", acceptNl: ["bellen", "opbellen"], acceptFr: ["téléphoner"], beideRichtingen: true },
+      { id: 16, lijst: "A", type: "woord", fr: "d'accord", nl: "oké", acceptNl: ["oké", "oke", "akkoord"], acceptFr: ["d'accord"], beideRichtingen: true },
+      { id: 17, lijst: "A", type: "woord", fr: "donc", nl: "dus", acceptNl: ["dus"], acceptFr: ["donc"], beideRichtingen: true },
+      { id: 18, lijst: "A", type: "woord", fr: "et", nl: "en", acceptNl: ["en"], acceptFr: ["et"], beideRichtingen: true },
+      { id: 19, lijst: "A", type: "woord", fr: "aussi", nl: "ook", acceptNl: ["ook"], acceptFr: ["aussi"], beideRichtingen: true },
+      { id: 20, lijst: "A", type: "woord", fr: "pour moi", nl: "voor mij", acceptNl: ["voor mij"], acceptFr: ["pour moi"], beideRichtingen: true },
+
+      // ==================== LIJST A: ZINNEN (21 - 28) ====================
+      { id: 21, lijst: "A", type: "zin", fr: "Monsieur, la carte s'il vous plait.", nl: "Ober, de kaart alstublieft.", acceptNl: ["ober de kaart alstublieft", "ober de kaart aub"], acceptFr: ["monsieur la carte s'il vous plait", "monsieur la carte s'il vous plaît"], beideRichtingen: true },
+      { id: 22, lijst: "A", type: "zin", fr: "Un coca et une pizza, s'il vous plait.", nl: "Een cola en een pizza alstublieft.", acceptNl: ["een cola en een pizza alstublieft", "een cola en een pizza aub"], acceptFr: ["un coca et une pizza s'il vous plait", "un coca et une pizza s'il vous plaît"], beideRichtingen: true },
+      { id: 23, lijst: "A", type: "zin", fr: "Où sont les toilettes?", nl: "Waar zijn de wc's?", acceptNl: ["waar zijn de wc's", "waar zijn de wcs", "waar zijn de toiletten"], acceptFr: ["où sont les toilettes"], beideRichtingen: true },
+      { id: 24, lijst: "A", type: "zin", fr: "C'est ici.", nl: "Dat is hier.", acceptNl: ["dat is hier", "het is hier"], acceptFr: ["c'est ici"], beideRichtingen: true },
+      { id: 25, lijst: "A", type: "zin", fr: "Monsieur, l'addition s'il vous plait.", nl: "Ober, de rekening!", acceptNl: ["ober de rekening", "ober de rekening alstublieft", "ober de rekening aub"], acceptFr: ["monsieur l'addition s'il vous plait", "monsieur l'addition s'il vous plaît"], beideRichtingen: true },
+      { id: 26, lijst: "A", type: "zin", fr: "Voilà.", nl: "Alstublieft (als je iets geeft).", acceptNl: ["alstublieft", "alstublieft als je iets geeft", "alsjeblieft"], acceptFr: ["voilà"], beideRichtingen: true },
+      { id: 27, lijst: "A", type: "zin", fr: "Merci et au revoir!", nl: "Bedankt en tot ziens!", acceptNl: ["bedankt en tot ziens", "dank je en tot ziens"], acceptFr: ["merci et au revoir"], beideRichtingen: true },
+      { id: 28, lijst: "A", type: "zin", fr: "De rien.", nl: "Graag gedaan.", acceptNl: ["graag gedaan"], acceptFr: ["de rien"], beideRichtingen: true },
+
+      // ==================== LIJST B: WOORDEN (29 - 48) ====================
+      { id: 29, lijst: "B", type: "woord", fr: "l'entrée", nl: "het voorgerecht", acceptNl: ["het voorgerecht", "voorgerecht"], acceptFr: ["l'entrée"], beideRichtingen: true },
+      { id: 30, lijst: "B", type: "woord", fr: "le plat principal", nl: "het hoofdgerecht", acceptNl: ["het hoofdgerecht", "hoofdgerecht"], acceptFr: ["le plat principal"], beideRichtingen: true },
+      { id: 31, lijst: "B", type: "woord", fr: "le dessert", nl: "het nagerecht", acceptNl: ["het nagerecht", "nagerecht", "het toetje", "toetje"], acceptFr: ["le dessert"], beideRichtingen: true },
+      { id: 32, lijst: "B", type: "woord", fr: "la soupe", nl: "de soep", acceptNl: ["de soep", "soep"], acceptFr: ["la soupe"], beideRichtingen: true },
+      { id: 33, lijst: "B", type: "woord", fr: "la salade", nl: "de salade, de sla", acceptNl: ["de salade", "de sla", "de salade de sla", "salade", "sla"], acceptFr: ["la salade"], beideRichtingen: true },
+      { id: 34, lijst: "B", type: "woord", fr: "le légume", nl: "de groente", acceptNl: ["de groente", "groente"], acceptFr: ["le légume"], beideRichtingen: true },
+      { id: 35, lijst: "B", type: "woord", fr: "la viande", nl: "het vlees", acceptNl: ["het vlees", "vlees"], acceptFr: ["la viande"], beideRichtingen: true },
+      { id: 36, lijst: "B", type: "woord", fr: "le poisson", nl: "de vis", acceptNl: ["de vis", "vis"], acceptFr: ["le poisson"], beideRichtingen: true },
+      { id: 37, lijst: "B", type: "woord", fr: "le poulet", nl: "de kip", acceptNl: ["de kip", "kip"], acceptFr: ["le poulet"], beideRichtingen: true },
+      { id: 38, lijst: "B", type: "woord", fr: "les frites", nl: "de frietjes", acceptNl: ["de frietjes", "frietjes", "de frieten", "frieten", "de patat", "patat"], acceptFr: ["les frites"], beideRichtingen: true },
+      { id: 39, lijst: "B", type: "woord", fr: "la pizza", nl: "de pizza", acceptNl: ["de pizza", "pizza"], acceptFr: ["la pizza"], beideRichtingen: true },
+      { id: 40, lijst: "B", type: "woord", fr: "la crêpe", nl: "de pannenkoek", acceptNl: ["de pannenkoek", "pannenkoek"], acceptFr: ["la crêpe"], beideRichtingen: true },
+      { id: 41, lijst: "B", type: "woord", fr: "l'eau", nl: "het water", acceptNl: ["het water", "water"], acceptFr: ["l'eau"], beideRichtingen: true },
+      { id: 42, lijst: "B", type: "woord", fr: "le thé", nl: "de thee", acceptNl: ["de thee", "thee"], acceptFr: ["le thé"], beideRichtingen: true },
+      { id: 43, lijst: "B", type: "woord", fr: "le lait", nl: "de melk", acceptNl: ["de melk", "melk"], acceptFr: ["le lait"], beideRichtingen: true },
+      { id: 44, lijst: "B", type: "woord", fr: "bon appétit", nl: "eet smakelijk", acceptNl: ["eet smakelijk"], acceptFr: ["bon appétit"], beideRichtingen: true },
+      { id: 45, lijst: "B", type: "woord", fr: "le restaurant", nl: "het restaurant", acceptNl: ["het restaurant", "restaurant"], acceptFr: ["le restaurant"], beideRichtingen: true },
+      { id: 46, lijst: "B", type: "woord", fr: "manger", nl: "eten", acceptNl: ["eten"], acceptFr: ["manger"], beideRichtingen: true },
+      { id: 47, lijst: "B", type: "woord", fr: "préparer", nl: "voorbereiden", acceptNl: ["voorbereiden", "klaarmaken"], acceptFr: ["préparer"], beideRichtingen: true },
+      { id: 48, lijst: "B", type: "woord", fr: "ouvert", nl: "open", acceptNl: ["open"], acceptFr: ["ouvert"], beideRichtingen: true },
+
+      // ==================== LIJST B: ZINNEN (49 - 51) ====================
+      { id: 49, lijst: "B", type: "zin", fr: "Tu aimes les crêpes?", nl: "Houd je van pannenkoeken?", acceptNl: ["houd je van pannenkoeken", "hou je van pannenkoeken"], acceptFr: ["tu aimes les crêpes"], beideRichtingen: true },
+      { id: 50, lijst: "B", type: "zin", fr: "Non, je déteste les crêpes.", nl: "Nee, ik vind pannenkoeken niet lekker.", acceptNl: ["nee ik vind pannenkoeken niet lekker", "nee ik heb een hekel aan pannenkoeken"], acceptFr: ["non je déteste les crêpes"], beideRichtingen: true },
+      { id: 51, lijst: "B", type: "zin", fr: "Je préfère les pizzas.", nl: "Ik heb liever pizza's.", acceptNl: ["ik heb liever pizza's", "ik heb liever pizzas"], acceptFr: ["je préfère les pizzas"], beideRichtingen: true },
+
+      // ==================== LIJST E: WOORDEN (52 - 71) ====================
+      { id: 52, lijst: "E", type: "woord", fr: "l'enfant", nl: "het kind", acceptNl: ["het kind", "kind"], acceptFr: ["l'enfant"], beideRichtingen: true },
+      { id: 53, lijst: "E", type: "woord", fr: "le (super)marché", nl: "de (super)markt", acceptNl: ["de supermarkt", "de markt", "supermarkt", "markt"], acceptFr: ["le supermarché", "le marché"], beideRichtingen: true },
+      { id: 54, lijst: "E", type: "woord", fr: "la plage", nl: "het strand", acceptNl: ["het strand", "strand"], acceptFr: ["la plage"], beideRichtingen: true },
+      { id: 55, lijst: "E", type: "woord", fr: "le rendez-vous", nl: "de afspraak", acceptNl: ["de afspraak", "afspraak"], acceptFr: ["le rendez-vous"], beideRichtingen: true },
+      { id: 56, lijst: "E", type: "woord", fr: "le problème", nl: "het probleem", acceptNl: ["het probleem", "probleem"], acceptFr: ["le problème"], beideRichtingen: true },
+      { id: 57, lijst: "E", type: "woord", fr: "demain", nl: "morgen", acceptNl: ["morgen"], acceptFr: ["demain"], beideRichtingen: true },
+      { id: 58, lijst: "E", type: "woord", fr: "célèbre", nl: "beroemd", acceptNl: ["beroemd"], acceptFr: ["célèbre"], beideRichtingen: true },
+      { id: 59, lijst: "E", type: "woord", fr: "important(e)", nl: "belangrijk", acceptNl: ["belangrijk"], acceptFr: ["important", "importante"], beideRichtingen: true },
+      { id: 60, lijst: "E", type: "woord", fr: "maintenant", nl: "nu", acceptNl: ["nu"], acceptFr: ["maintenant"], beideRichtingen: true },
+      { id: 61, lijst: "E", type: "woord", fr: "j'ai besoin de", nl: "ik heb nodig", acceptNl: ["ik heb nodig"], acceptFr: ["j'ai besoin de"], beideRichtingen: true },
+      { id: 62, lijst: "E", type: "woord", fr: "aider", nl: "helpen", acceptNl: ["helpen"], acceptFr: ["aider"], beideRichtingen: true },
+      { id: 63, lijst: "E", type: "woord", fr: "chercher", nl: "zoeken", acceptNl: ["zoeken"], acceptFr: ["chercher"], beideRichtingen: true },
+      { id: 64, lijst: "E", type: "woord", fr: "trouver", nl: "vinden", acceptNl: ["vinden"], acceptFr: ["trouver"], beideRichtingen: true },
+      { id: 65, lijst: "E", type: "woord", fr: "regarder", nl: "kijken naar", acceptNl: ["kijken naar", "kijken"], acceptFr: ["regarder"], beideRichtingen: true },
+      { id: 66, lijst: "E", type: "woord", fr: "aimer", nl: "houden van", acceptNl: ["houden van"], acceptFr: ["aimer"], beideRichtingen: true },
+      { id: 67, lijst: "E", type: "woord", fr: "mais", nl: "maar", acceptNl: ["maar"], acceptFr: ["mais"], beideRichtingen: true },
+      { id: 68, lijst: "E", type: "woord", fr: "avec", nl: "met", acceptNl: ["met"], acceptFr: ["avec"], beideRichtingen: true },
+      { id: 69, lijst: "E", type: "woord", fr: "beaucoup", nl: "veel", acceptNl: ["veel"], acceptFr: ["beaucoup"], beideRichtingen: true },
+      { id: 70, lijst: "E", type: "woord", fr: "toujours", nl: "altijd", acceptNl: ["altijd"], acceptFr: ["toujours"], beideRichtingen: true },
+      { id: 71, lijst: "E", type: "woord", fr: "combien", nl: "hoeveel", acceptNl: ["hoeveel"], acceptFr: ["combien"], beideRichtingen: true },
+
+      // ==================== LIJST E: ZINNEN (72 - 76) ====================
+      { id: 72, lijst: "E", type: "zin", fr: "Je voudrais deux croissants.", nl: "Ik wil graag twee croissantjes.", acceptNl: ["ik wil graag twee croissantjes", "ik zou graag twee croissantjes willen", "ik wil graag twee croissants", "ik zou graag twee croissants willen"], acceptFr: ["je voudrais deux croissants"], beideRichtingen: true },
+      { id: 73, lijst: "E", type: "zin", fr: "Oui, voilà.", nl: "Ja, alstublieft.", acceptNl: ["ja alstublieft", "ja alsjeblieft"], acceptFr: ["oui voilà"], beideRichtingen: true },
+      { id: 74, lijst: "E", type: "zin", fr: "Merci.", nl: "Bedankt.", acceptNl: ["bedankt", "dank je", "dank u"], acceptFr: ["merci"], beideRichtingen: true },
+      { id: 75, lijst: "E", type: "zin", fr: "De rien.", nl: "Graag gedaan.", acceptNl: ["graag gedaan"], acceptFr: ["de rien"], beideRichtingen: true },
+      { id: 76, lijst: "E", type: "zin", fr: "Je ne comprends pas.", nl: "Ik begrijp het niet.", acceptNl: ["ik begrijp het niet", "ik snap het niet"], acceptFr: ["je ne comprends pas"], beideRichtingen: true },
+
+      // ==================== LIJST F: WOORDEN (ALLEEN FR -> NL, 77 - 96) ====================
+      { id: 77, lijst: "F", type: "woord", fr: "le magasin", nl: "de winkel", acceptNl: ["de winkel", "winkel"], acceptFr: ["le magasin"], beideRichtingen: false },
+      { id: 78, lijst: "F", type: "woord", fr: "la copine", nl: "de vriendin", acceptNl: ["de vriendin", "vriendin"], acceptFr: ["la copine"], beideRichtingen: false },
+      { id: 79, lijst: "F", type: "woord", fr: "le copain", nl: "de vriend", acceptNl: ["de vriend", "vriend"], acceptFr: ["le copain"], beideRichtingen: false },
+      { id: 80, lijst: "F", type: "woord", fr: "la boulangerie", nl: "de bakkerij", acceptNl: ["de bakkerij", "bakkerij", "de bakker", "bakker"], acceptFr: ["la boulangerie"], beideRichtingen: false },
+      { id: 81, lijst: "F", type: "woord", fr: "le croissant", nl: "de croissant", acceptNl: ["de croissant", "croissant", "het croissantje", "croissantje"], acceptFr: ["le croissant"], beideRichtingen: false },
+      { id: 82, lijst: "F", type: "woord", fr: "la baguette", nl: "het stokbrood", acceptNl: ["het stokbrood", "stokbrood"], acceptFr: ["la baguette"], beideRichtingen: false },
+      { id: 83, lijst: "F", type: "woord", fr: "le fromage", nl: "de kaas", acceptNl: ["de kaas", "kaas"], acceptFr: ["le fromage"], beideRichtingen: false },
+      { id: 84, lijst: "F", type: "woord", fr: "le sac", nl: "de tas", acceptNl: ["de tas", "tas"], acceptFr: ["le sac"], beideRichtingen: false },
+      { id: 85, lijst: "F", type: "woord", fr: "nouveau, nouvelle", nl: "nieuw", acceptNl: ["nieuw"], acceptFr: ["nouveau, nouvelle"], beideRichtingen: false },
+      { id: 86, lijst: "F", type: "woord", fr: "souvent", nl: "vaak", acceptNl: ["vaak"], acceptFr: ["souvent"], beideRichtingen: false },
+      { id: 87, lijst: "F", type: "woord", fr: "acheter", nl: "kopen", acceptNl: ["kopen"], acceptFr: ["acheter"], beideRichtingen: false },
+      { id: 88, lijst: "F", type: "woord", fr: "demander", nl: "vragen", acceptNl: ["vragen"], acceptFr: ["demander"], beideRichtingen: false },
+      { id: 89, lijst: "F", type: "woord", fr: "faire les courses", nl: "boodschappen doen", acceptNl: ["boodschappen doen"], acceptFr: ["faire les courses"], beideRichtingen: false },
+      { id: 90, lijst: "F", type: "woord", fr: "j'ai faim", nl: "ik heb honger", acceptNl: ["ik heb honger"], acceptFr: ["j'ai faim"], beideRichtingen: false },
+      { id: 91, lijst: "F", type: "woord", fr: "j'ai soif", nl: "ik heb dorst", acceptNl: ["ik heb dorst"], acceptFr: ["j'ai soif"], beideRichtingen: false },
+      { id: 92, lijst: "F", type: "woord", fr: "parce que", nl: "omdat", acceptNl: ["omdat"], acceptFr: ["parce que"], beideRichtingen: false },
+      { id: 93, lijst: "F", type: "woord", fr: "trente", nl: "dertig", acceptNl: ["dertig", "30"], acceptFr: ["trente"], beideRichtingen: false },
+      { id: 94, lijst: "F", type: "woord", fr: "quarante", nl: "veertig", acceptNl: ["veertig", "40"], acceptFr: ["quarante"], beideRichtingen: false },
+      { id: 95, lijst: "F", type: "woord", fr: "cinquante", nl: "vijftig", acceptNl: ["vijftig", "50"], acceptFr: ["cinquante"], beideRichtingen: false },
+      { id: 96, lijst: "F", type: "woord", fr: "soixante", nl: "zestig", acceptNl: ["zestig", "60"], acceptFr: ["soixante"], beideRichtingen: false },
+
+      // ==================== LIJST F: ZINNEN (ALLEEN FR -> NL, 97 - 101) ====================
+      { id: 97, lijst: "F", type: "zin", fr: "Pardon, je cherche la boulangerie.", nl: "Sorry, ik zoek de bakkerij.", acceptNl: ["sorry ik zoek de bakkerij", "pardon ik zoek de bakkerij"], acceptFr: ["Pardon, je cherche la boulangerie."], beideRichtingen: false },
+      { id: 98, lijst: "F", type: "zin", fr: "C'est là-bas.", nl: "Het is daar.", acceptNl: ["het is daar", "dat is daar"], acceptFr: ["C'est là-bas."], beideRichtingen: false },
+      { id: 99, lijst: "F", type: "zin", fr: "Vous avez une baguette?", nl: "Heeft u een stokbrood?", acceptNl: ["heeft u een stokbrood", "heb je een stokbrood"], acceptFr: ["Vous avez une baguette?"], beideRichtingen: false },
+      { id: 100, lijst: "F", type: "zin", fr: "Ça coute combien?", nl: "Hoeveel kost dat?", acceptNl: ["hoeveel kost dat", "wat kost dat"], acceptFr: ["Ça coute combien?"], beideRichtingen: false },
+      { id: 101, lijst: "F", type: "zin", fr: "Ça coute cinq euros cinquante.", nl: "Dat kost 5 euro 50.", acceptNl: ["dat kost 5 euro 50", "dat kost vijf euro vijftig", "dat kost €5,50", "dat kost 5,50 euro", "dat kost 550"], acceptFr: ["Ça coute cinq euros cinquante."], beideRichtingen: false }
+    ];
+
+    // Applicatiestatus
+    let selectedList = "ALL";
+    let selectedType = "ALL";
+    let selectedOrder = "SHUFFLE";
+
+    let queue = [];
+    let currentIndex = 0;
+    let goodScore = 0;
+    let badScore = 0;
+    let mistakes = [];
+    let answeredCurrent = false;
+
+    // DOM-elementen
+    const progressSection = document.getElementById("progressSection");
+    const progressText = document.getElementById("progressText");
+    const goodCountEl = document.getElementById("goodCount");
+    const badCountEl = document.getElementById("badCount");
+    const progressFill = document.getElementById("progressFill");
+
+    const questionCard = document.getElementById("questionCard");
+    const badgeList = document.getElementById("badgeList");
+    const badgeType = document.getElementById("badgeType");
+    const badgeDir = document.getElementById("badgeDir");
+    const promptLabel = document.getElementById("promptLabel");
+    const promptWord = document.getElementById("promptWord");
+    const answerInput = document.getElementById("answerInput");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackDetail = document.getElementById("feedbackDetail");
+    const mainBtn = document.getElementById("mainBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const overrideBtn = document.getElementById("overrideBtn");
+
+    const summaryCard = document.getElementById("summaryCard");
+    const finalGrade = document.getElementById("finalGrade");
+    const summaryTitle = document.getElementById("summaryTitle");
+    const summarySubtitle = document.getElementById("summarySubtitle");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const restartAllBtn = document.getElementById("restartAllBtn");
+    const mistakesSection = document.getElementById("mistakesSection");
+    const mistakesContainer = document.getElementById("mistakesContainer");
+
+    /**
+     * Fisher-Yates shuffle om vragen willekeurig te husselen.
+     */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Berekent het aantal vragen per lijst op basis van het gekozen onderdeel (woord/zin/alles).
+     */
+    function updateListCounts() {
+      const counts = { ALL: 0, A: 0, B: 0, E: 0, F: 0 };
+      ITEMS.forEach(item => {
+        if (selectedType !== "ALL" && item.type !== selectedType) return;
+        const qCount = item.beideRichtingen ? 2 : 1;
+        counts.ALL += qCount;
+        counts[item.lijst] += qCount;
+      });
+
+      document.querySelectorAll("#listFilters .filter-chip").forEach(btn => {
+        const listKey = btn.dataset.list;
+        const label = listKey === "ALL" ? `Alles (${counts.ALL})` : `Lijst ${listKey} (${counts[listKey]})`;
+        btn.textContent = label;
+      });
+    }
+
+    /**
+     * Bouwt de vragenlijst op basis van de gekozen filters.
+     */
+    function buildQuestions() {
+      const filteredItems = ITEMS.filter(item => {
+        const listMatch = selectedList === "ALL" || item.lijst === selectedList;
+        const typeMatch = selectedType === "ALL" || item.type === selectedType;
+        return listMatch && typeMatch;
+      });
+
+      const generated = [];
+      filteredItems.forEach(item => {
+        // Altijd Frans -> Nederlands toevoegen
+        generated.push({
+          itemId: item.id,
+          lijst: item.lijst,
+          type: item.type,
+          direction: "FR_NL",
+          prompt: item.fr,
+          correctDisplay: item.nl,
+          accepted: item.acceptNl
+        });
+
+        // Alleen voor lijsten A, B en E ook Nederlands -> Frans toevoegen
+        if (item.beideRichtingen) {
+          generated.push({
+            itemId: item.id,
+            lijst: item.lijst,
+            type: item.type,
+            direction: "NL_FR",
+            prompt: item.nl,
+            correctDisplay: item.fr,
+            accepted: item.acceptFr
+          });
+        }
+      });
+
+      return selectedOrder === "SHUFFLE" ? shuffleArray(generated) : generated;
+    }
+
+    /**
+     * Normaliseert invoer voor een eerlijke vergelijking:
+     * - negeert hoofdletters, dubbele spaties, haakjes en leestekens (.,?!:;€)
+     * - optioneel verwijdert diacritische tekens (accenten)
+     */
+    function normalizeText(str, stripAccents = false) {
+      let s = str
+        .toLowerCase()
+        .trim()
+        .replace(/[’‘`]/g, "'")
+        .replace(/[.,?!:;()"€]/g, "")
+        .replace(/\s+/g, " ");
+      if (stripAccents) {
+        s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      return s;
+    }
+
+    /**
+     * Verwijdert een leidend Nederlands lidwoord ("de " of "het ") zodat
+     * Nederlandse vertalingen zowel met als zonder lidwoord worden goedgekeurd.
+     */
+    function stripDutchArticle(str) {
+      return str.replace(/^(de|het)\s+/i, "").trim();
+    }
+
+    /**
+     * Start of herstart de oefentoets met de actieve filters of een specifieke foutenlijst.
+     */
+    function startQuiz(customQueue = null) {
+      updateListCounts();
+      queue = customQueue
+        ? (selectedOrder === "SHUFFLE" ? shuffleArray(customQueue) : [...customQueue])
+        : buildQuestions();
+
+      currentIndex = 0;
+      goodScore = 0;
+      badScore = 0;
+      mistakes = [];
+      answeredCurrent = false;
+
+      summaryCard.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+      progressSection.classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    /**
+     * Werkt de voortgangsbalk en scoretellers bij.
+     */
+    function updateProgress() {
+      const total = queue.length;
+      const currentNum = Math.min(currentIndex + 1, total);
+      progressText.textContent = `Vraag ${currentNum} van ${total}`;
+      goodCountEl.textContent = `Goed: ${goodScore}`;
+      badCountEl.textContent = `Fout: ${badScore}`;
+      const pct = total > 0 ? Math.round((currentIndex / total) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    /**
+     * Toont de huidige vraag op het scherm.
+     */
+    function renderQuestion() {
+      if (currentIndex >= queue.length) {
+        showSummary();
+        return;
+      }
+
+      answeredCurrent = false;
+      const q = queue[currentIndex];
+
+      updateProgress();
+
+      badgeList.textContent = `Lijst ${q.lijst}`;
+      badgeType.textContent = q.type === "woord" ? "Woord" : "Zin";
+
+      if (q.direction === "FR_NL") {
+        badgeDir.textContent = "Frans → Nederlands";
+        badgeDir.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200";
+        promptLabel.textContent = "Vertaal naar het Nederlands:";
+      } else {
+        badgeDir.textContent = "Nederlands → Frans";
+        badgeDir.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200";
+        promptLabel.textContent = "Vertaal naar het Frans:";
+      }
+
+      promptWord.textContent = q.prompt;
+      answerInput.value = "";
+      answerInput.disabled = false;
+      answerInput.className = "w-full text-base sm:text-lg font-medium px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 transition-all";
+
+      feedbackBox.classList.add("hidden");
+      feedbackTitle.textContent = "";
+      feedbackDetail.textContent = "";
+
+      mainBtn.textContent = "Controleer";
+      skipBtn.classList.remove("hidden");
+      overrideBtn.classList.add("hidden");
+
+      setTimeout(() => answerInput.focus(), 10);
+    }
+
+    /**
+     * Controleert het ingevoerde antwoord of gaat door naar de volgende vraag.
+     */
+    function checkAnswer(skipped = false) {
+      if (answeredCurrent) {
+        currentIndex++;
+        renderQuestion();
+        return;
+      }
+
+      const q = queue[currentIndex];
+      const userRaw = answerInput.value.trim();
+
+      // Voorkom leeg verzenden tenzij op "Weet ik niet" geklikt is
+      if (!skipped && userRaw === "") {
+        answerInput.focus();
+        return;
+      }
+
+      answeredCurrent = true;
+      answerInput.disabled = true;
+      skipBtn.classList.add("hidden");
+
+      const userNorm = normalizeText(userRaw, false);
+      const userNoArticle = q.direction === "FR_NL" ? stripDutchArticle(userNorm) : userNorm;
+
+      const isExactMatch = !skipped && q.accepted.some(acc => {
+        const accNorm = normalizeText(acc, false);
+        if (q.direction === "FR_NL") {
+          const accNoArticle = stripDutchArticle(accNorm);
+          return accNorm === userNorm || accNoArticle === userNoArticle;
+        }
+        return accNorm === userNorm;
+      });
+
+      // Controleer bij Nederlands -> Frans of alleen een Frans accent ontbreekt
+      let accentIssue = false;
+      if (!isExactMatch && !skipped && q.direction === "NL_FR") {
+        const userNoAcc = normalizeText(userRaw, true);
+        accentIssue = q.accepted.some(acc => normalizeText(acc, true) === userNoAcc);
+      }
+
+      if (isExactMatch) {
+        goodScore++;
+        answerInput.className = "w-full text-base sm:text-lg font-semibold px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 transition-all";
+        feedbackBox.className = "mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm sm:text-base animate-feedback";
+        feedbackTitle.textContent = "Goed gedaan!";
+        feedbackDetail.innerHTML = `Antwoord: <strong>${escapeHtml(q.correctDisplay)}</strong>`;
+      } else {
+        badScore++;
+        answerInput.className = "w-full text-base sm:text-lg font-semibold px-4 py-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 transition-all";
+        feedbackBox.className = "mt-4 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-sm sm:text-base animate-feedback";
+
+        if (skipped) {
+          feedbackTitle.textContent = "Overgeslagen";
+        } else if (accentIssue) {
+          feedbackTitle.textContent = "Bijna goed! Let op de accenten.";
+        } else {
+          feedbackTitle.textContent = "Niet helemaal goed";
+        }
+
+        feedbackDetail.innerHTML = `Juiste antwoord: <strong>${escapeHtml(q.correctDisplay)}</strong>`;
+
+        mistakes.push({
+          question: q,
+          userAnswer: skipped ? "(overgeslagen)" : userRaw
+        });
+
+        if (!skipped) {
+          overrideBtn.classList.remove("hidden");
+        }
+      }
+
+      updateProgress();
+      mainBtn.textContent = currentIndex + 1 < queue.length ? "Volgende vraag" : "Bekijk resultaat";
+    }
+
+    /**
+     * Maakt het mogelijk om een klein typfoutje achteraf toch goed te rekenen.
+     */
+    function overrideAsCorrect() {
+      if (!answeredCurrent || mistakes.length === 0) return;
+      const lastMistake = mistakes[mistakes.length - 1];
+      if (lastMistake.question !== queue[currentIndex]) return;
+
+      mistakes.pop();
+      badScore = Math.max(0, badScore - 1);
+      goodScore++;
+
+      answerInput.className = "w-full text-base sm:text-lg font-semibold px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 transition-all";
+      feedbackBox.className = "mt-4 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm sm:text-base animate-feedback";
+      feedbackTitle.textContent = "Toch goed gerekend!";
+      overrideBtn.classList.add("hidden");
+      updateProgress();
+    }
+
+    /**
+     * Toont het eindoverzicht met het behaalde Nederlandse schoolcijfer en alle fouten.
+     */
+    function showSummary() {
+      questionCard.classList.add("hidden");
+      progressSection.classList.add("hidden");
+      summaryCard.classList.remove("hidden");
+
+      const total = queue.length;
+      const pct = total > 0 ? Math.round((goodScore / total) * 100) : 0;
+      const grade = total > 0 ? (1 + (goodScore / total) * 9).toFixed(1).replace(".", ",") : "1,0";
+
+      finalGrade.textContent = grade;
+      summarySubtitle.textContent = `Je had ${goodScore} van de ${total} vragen goed (${pct}%).`;
+
+      if (mistakes.length === 0) {
+        summaryTitle.textContent = "Foutloos! Geweldig gedaan!";
+        mistakesSection.classList.add("hidden");
+        retryWrongBtn.classList.add("hidden");
+      } else {
+        summaryTitle.textContent = "Goed geoefend!";
+        mistakesSection.classList.remove("hidden");
+        retryWrongBtn.classList.remove("hidden");
+        retryWrongBtn.textContent = `Oefen alleen fouten opnieuw (${mistakes.length})`;
+
+        mistakesContainer.innerHTML = mistakes.map(m => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-500 mb-1">
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">Lijst ${m.question.lijst}</span>
+              <span>&bull;</span>
+              <span>${m.question.direction === "FR_NL" ? "Frans → Nederlands" : "Nederlands → Frans"}</span>
+            </div>
+            <div class="font-bold text-slate-900 text-base mb-1">${escapeHtml(m.question.prompt)}</div>
+            <div class="text-rose-600">Jouw antwoord: <span class="font-medium">${escapeHtml(m.userAnswer)}</span></div>
+            <div class="text-emerald-700 font-bold">Juiste antwoord: ${escapeHtml(m.question.correctDisplay)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    /**
+     * Voorkomt XSS-problemen bij weergave van gebruikersinvoer.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * Helpt bij het visueel activeren van filterknoppen.
+     */
+    function setActiveChip(containerSelector, activeBtn) {
+      document.querySelectorAll(`${containerSelector} .filter-chip`).forEach(b => {
+        b.classList.remove("active", "bg-blue-600", "text-white", "border-blue-600", "shadow-sm");
+        b.classList.add("bg-slate-50", "text-slate-700", "border-slate-200");
+      });
+      activeBtn.classList.add("active", "bg-blue-600", "text-white", "border-blue-600", "shadow-sm");
+      activeBtn.classList.remove("bg-slate-50", "text-slate-700", "border-slate-200");
+    }
+
+    // Event listeners voor filters
+    document.querySelectorAll("#listFilters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setActiveChip("#listFilters", btn);
+        selectedList = btn.dataset.list;
+        startQuiz();
+      });
+    });
+
+    document.querySelectorAll("#typeFilters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setActiveChip("#typeFilters", btn);
+        selectedType = btn.dataset.type;
+        startQuiz();
+      });
+    });
+
+    document.querySelectorAll("#orderFilters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setActiveChip("#orderFilters", btn);
+        selectedOrder = btn.dataset.order;
+        startQuiz();
+      });
+    });
+
+    // Franse accentknoppen voegen teken direct in op de cursorpositie
+    document.querySelectorAll(".accent-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (answerInput.disabled) return;
+        const ch = btn.dataset.char;
+        const start = answerInput.selectionStart ?? answerInput.value.length;
+        const end = answerInput.selectionEnd ?? answerInput.value.length;
+        const val = answerInput.value;
+        answerInput.value = val.slice(0, start) + ch + val.slice(end);
+        answerInput.focus();
+        answerInput.setSelectionRange(start + ch.length, start + ch.length);
+      });
+    });
+
+    // Knoppen voor controleren, overslaan en toch goed rekenen
+    mainBtn.addEventListener("click", () => checkAnswer(false));
+    skipBtn.addEventListener("click", () => checkAnswer(true));
+    overrideBtn.addEventListener("click", overrideAsCorrect);
+
+    // Enter-toets afhandeling (1x Enter = controleer, 2x Enter = volgende vraag)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && summaryCard.classList.contains("hidden")) {
+        e.preventDefault();
+        checkAnswer(false);
+      }
+    });
+
+    // Knoppen op eindscherm
+    retryWrongBtn.addEventListener("click", () => {
+      const wrongQuestions = mistakes.map(m => m.question);
+      startQuiz(wrongQuestions);
+    });
+
+    restartAllBtn.addEventListener("click", () => startQuiz());
+
+    // Initialisatie bij laden van de pagina
+    startQuiz();
+  </script>
+</body>
+</html>

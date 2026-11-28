@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS.hv1b.nl – Kies je vak</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASISSTIJLEN
+       Exact dezelfde visuele stijl, kleuren en typografie als de oefentoets-app
+       ========================================================================== */
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 14px 28px -6px rgba(37, 99, 235, 0.12), 0 6px 14px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 28px 24px 48px;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. TOP HEADER MET LOGO & KLAS-BADGE
+       ========================================================================== */
+    .top-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .top-header {
+        padding: 16px 24px;
+      }
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .brand-name {
+        font-size: 1.4rem;
+      }
+    }
+
+    .brand-name span {
+      color: var(--primary);
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .class-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* ==========================================================================
+       3. WELKOMSTSCHERM (HERO-KAART) & FILTERS
+       ========================================================================== */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .hero-card {
+        padding: 30px 32px;
+      }
+    }
+
+    /* Subtiel decoratief kleuraccent rechtsboven in de hero-kaart */
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.05rem;
+      }
+    }
+
+    .hero-subtitle {
+      margin: 8px 0 0;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtitle {
+        font-size: 1.02rem;
+      }
+    }
+
+    /* Filter-chips & compact zoekveld onderin de hero-kaart */
+    .controls-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .controls-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: #93c5fd;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 680px) {
+      .search-box {
+        width: 245px;
+        flex-shrink: 0;
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: #cbd5e1;
+      color: var(--text);
+    }
+
+    /* ==========================================================================
+       4. RASTER MET VAK-KAARTEN (2 KOLOMMEN DESKTOP/TABLET, 1 KOLOM MOBIEL)
+       ========================================================================== */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+      animation: cardFadeIn 0.24s ease-out both;
+    }
+
+    .subject-card:hover,
+    .subject-card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .subject-card:focus-visible {
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .subject-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .subject-card:hover .subject-icon {
+      transform: scale(1.05);
+    }
+
+    /* Subtiele icon-kleurvarianten per vak */
+    .icon-blue {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #dbeafe;
+    }
+
+    .icon-amber {
+      background: #fffbeb;
+      color: #d97706;
+      border: 1px solid #fde68a;
+    }
+
+    .icon-indigo {
+      background: #eef2ff;
+      color: #4f46e5;
+      border: 1px solid #e0e7ff;
+    }
+
+    .icon-emerald {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #d1fae5;
+    }
+
+    .icon-teal {
+      background: #f0fdfa;
+      color: #0d9488;
+      border: 1px solid #ccfbf1;
+    }
+
+    .icon-rose {
+      background: #fff1f2;
+      color: #e11d48;
+      border: 1px solid #ffe4e6;
+    }
+
+    .subject-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .subject-name {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      transition: color 0.15s ease;
+    }
+
+    .subject-card:hover .subject-name {
+      color: var(--primary);
+    }
+
+    .subject-desc {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cta-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: color 0.15s ease;
+    }
+
+    .subject-card:hover .cta-text {
+      color: var(--primary-hover);
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .subject-card:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Lege zoekresultaten-melding */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-state-title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .empty-state-text {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       5. VOETTEKST
+       ========================================================================== */
+    .site-footer {
+      max-width: 880px;
+      width: 100%;
+      margin: 28px auto 0;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ==================== 1. BOVENSTE HEADER ==================== -->
+    <header class="top-header">
+      <a href="index.html" class="brand-link" aria-label="TS.hv1b.nl startpagina">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <span class="brand-name">TS<span>.hv1b.nl</span></span>
+      </a>
+
+      <span class="class-badge">
+        <span class="class-dot" aria-hidden="true"></span>
+        Klas HV1B
+      </span>
+    </header>
+
+    <!-- ==================== 2. WELKOMSTSCHERM (HERO-KAART) ==================== -->
+    <section class="hero-card" aria-labelledby="welcomeTitle">
+      <span class="hero-pill">Leerportaal &bull; Klas HV1B</span>
+      <h1 class="hero-title" id="welcomeTitle">Welkom op TS.hv1b.nl</h1>
+      <p class="hero-subtitle">
+        Kies hieronder een vak om direct aan de slag te gaan met flashcards, oefentoetsen en begrippenlijsten.
+      </p>
+
+      <!-- Categorie-filters & compact zoekveld -->
+      <div class="controls-bar">
+        <div class="chip-group" role="group" aria-label="Filter vakken op categorie" id="categoryFilters">
+          <button type="button" class="chip active" data-category="ALL" aria-pressed="true">Alle vakken</button>
+          <button type="button" class="chip" data-category="Talen" aria-pressed="false">Talen</button>
+          <button type="button" class="chip" data-category="Zaakvakken" aria-pressed="false">Zaakvakken</button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <label for="subjectSearchInput" class="sr-only">Zoek een vak</label>
+          <input
+            type="text"
+            id="subjectSearchInput"
+            class="search-input"
+            placeholder="Zoek een vak..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Zoekopdracht wissen">&times;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RASTER MET VAK-KAARTEN ==================== -->
+    <main>
+      <section class="subjects-grid" id="subjectsGrid" aria-label="Beschikbare vakken"></section>
+    </main>
+
+  </div>
+
+  <!-- ==================== 4. VOETTEKST ==================== -->
+  <footer class="site-footer">
+    TS.hv1b.nl &bull; Oefenplatform voor klas HV1B
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * CONFIGURATIE VAN ALLE VAKKEN (const VAKKEN)
+     *
+     * Hier kun je eenvoudig zelf vakken aanpassen, verwijderen of toevoegen:
+     * - naam:       De naam van het vak op de kaart.
+     * - bestand:    De bestandsnaam waar de leerling naartoe gaat (bijv. "frans.html").
+     * - categorie:  "Talen" of "Zaakvakken" (wordt gebruikt voor de filterknoppen).
+     * - badge:      Korte tekst in het label rechtsboven op de kaart.
+     * - beschrijving: Uitleg over wat je voor dit vak kunt oefenen.
+     * - kleur:      Kies uit: "blue", "amber", "indigo", "emerald", "teal" of "rose".
+     * - icoon:      Naam van het SVG-icoon uit de ICONEN-lijst hieronder.
+     * =========================================================================
+     */
+    const VAKKEN = [
+      {
+        naam: "Frans",
+        bestand: "frans.html",
+        categorie: "Talen",
+        badge: "Lijsten A, B, E & F",
+        beschrijving: "Oefen Franse woorden, zinnen en werkwoorden met flashcards en oefentoetsen.",
+        kleur: "blue",
+        icoon: "taal"
+      },
+      {
+        naam: "Geschiedenis",
+        bestand: "geschiedenis.html",
+        categorie: "Zaakvakken",
+        badge: "Hoofdstukken & Begrippen",
+        beschrijving: "Leer begrippen, gebeurtenissen en overzichten voor de geschiedenis-toets.",
+        kleur: "amber",
+        icoon: "geschiedenis"
+      },
+      {
+        naam: "Engels",
+        bestand: "engels.html",
+        categorie: "Talen",
+        badge: "Vocabulary & Grammar",
+        beschrijving: "Oefen Engelse woordenlijsten en grammatica op je eigen tempo.",
+        kleur: "indigo",
+        icoon: "wereld"
+      },
+      {
+        naam: "Aardrijkskunde",
+        bestand: "aardrijkskunde.html",
+        categorie: "Zaakvakken",
+        badge: "Begrippen & Thema's",
+        beschrijving: "Oefen alle belangrijke begrippen per hoofdstuk.",
+        kleur: "emerald",
+        icoon: "kompas"
+      },
+      {
+        naam: "Biologie",
+        bestand: "biologie.html",
+        categorie: "Zaakvakken",
+        badge: "Thema's & Begrippen",
+        beschrijving: "Test je kennis van alle thema's en begrippen met oefenvragen.",
+        kleur: "teal",
+        icoon: "biologie"
+      },
+      {
+        naam: "Nederlands",
+        bestand: "nederlands.html",
+        categorie: "Talen",
+        badge: "Spelling & Grammatica",
+        beschrijving: "Oefen woordenschat, spelling en grammatica voor Nederlands.",
+        kleur: "rose",
+        icoon: "pen"
+      }
+    ];
+
+    /**
+     * Inline SVG-iconen per vaktype (geen externe icon-libraries nodig)
+     */
+    const ICONEN = {
+      taal: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+        </svg>`,
+      geschiedenis: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>`,
+      wereld: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+        </svg>`,
+      kompas: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+        </svg>`,
+      biologie: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+        </svg>`,
+      pen: `
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+        </svg>`
+    };
+
+    // ==================== APPLICATIESTATUS & DOM-ELEMENTEN ====================
+    let actieveCategorie = "ALL";
+    let zoekterm = "";
+
+    const subjectsGrid = document.getElementById("subjectsGrid");
+    const categoryButtons = document.querySelectorAll("#categoryFilters .chip");
+    const searchInput = document.getElementById("subjectSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    /**
+     * Beveiligt tekst tegen onbedoelde HTML-tekens
+     */
+    function escapeHtml(tekst) {
+      return String(tekst)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * Filtert de vakken op categorie en zoekterm en bouwt de kaarten in het raster
+     */
+    function renderVakken() {
+      try {
+        const genormaliseerdeZoekterm = zoekterm.trim().toLowerCase();
+
+        const gefilterdeVakken = VAKKEN.filter((vak) => {
+          const pastCategorie =
+            actieveCategorie === "ALL" || vak.categorie === actieveCategorie;
+
+          const pastZoekterm =
+            genormaliseerdeZoekterm === "" ||
+            vak.naam.toLowerCase().includes(genormaliseerdeZoekterm) ||
+            vak.badge.toLowerCase().includes(genormaliseerdeZoekterm) ||
+            vak.beschrijving.toLowerCase().includes(genormaliseerdeZoekterm) ||
+            vak.categorie.toLowerCase().includes(genormaliseerdeZoekterm);
+
+          return pastCategorie && pastZoekterm;
+        });
+
+        if (gefilterdeVakken.length === 0) {
+          subjectsGrid.innerHTML = `
+            <div class="empty-state">
+              <h2 class="empty-state-title">Geen vakken gevonden</h2>
+              <p class="empty-state-text">Er zijn geen vakken die passen bij "${escapeHtml(zoekterm)}" in deze categorie.</p>
+              <button type="button" class="reset-btn" id="resetFiltersBtn">Toon alle vakken</button>
+            </div>
+          `;
+
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", resetFilters);
+          }
+          return;
+        }
+
+        subjectsGrid.innerHTML = gefilterdeVakken
+          .map((vak, index) => {
+            const kleurKlasse = `icon-${vak.kleur || "blue"}`;
+            const icoonSvg = ICONEN[vak.icoon] || ICONEN.taal;
+            const vertraging = Math.min(index * 35, 210);
+
+            return `
+              <a href="${escapeHtml(vak.bestand)}" class="subject-card" style="animation-delay: ${vertraging}ms;">
+                <div>
+                  <div class="card-top">
+                    <div class="subject-icon ${escapeHtml(kleurKlasse)}">
+                      ${icoonSvg}
+                    </div>
+                    <span class="subject-badge">${escapeHtml(vak.badge)}</span>
+                  </div>
+                  <h2 class="subject-name">${escapeHtml(vak.naam)}</h2>
+                  <p class="subject-desc">${escapeHtml(vak.beschrijving)}</p>
+                </div>
+
+                <div class="card-footer">
+                  <span class="cta-text">
+                    Start met oefenen <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+      } catch (fout) {
+        console.error("Fout bij het laden van de vakken:", fout);
+        subjectsGrid.innerHTML = `
+          <div class="empty-state">
+            <h2 class="empty-state-title">Er ging iets mis</h2>
+            <p class="empty-state-text">De vakkenlijst kon niet worden geladen. Vernieuw de pagina om het opnieuw te proberen.</p>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Zet alle filters en de zoekbalk weer terug naar de standaardweergave
+     */
+    function resetFilters() {
+      actieveCategorie = "ALL";
+      zoekterm = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+
+      categoryButtons.forEach((btn) => {
+        const isAll = btn.dataset.category === "ALL";
+        btn.classList.toggle("active", isAll);
+        btn.setAttribute("aria-pressed", String(isAll));
+      });
+
+      renderVakken();
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        actieveCategorie = btn.dataset.category;
+
+        categoryButtons.forEach((knop) => {
+          const isActief = knop === btn;
+          knop.classList.toggle("active", isActief);
+          knop.setAttribute("aria-pressed", String(isActief));
+        });
+
+        renderVakken();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      zoekterm = searchInput.value;
+      clearSearchBtn.classList.toggle("visible", zoekterm.length > 0);
+      renderVakken();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      zoekterm = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      renderVakken();
+    });
+
+    // ==================== INITIALISATIE ====================
+    renderVakken();
+  </script>
+</body>
+</html>
