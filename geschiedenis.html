@@ -1,0 +1,3405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS.hv1b.nl – Geschiedenis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS – AUTHENTIEKE SCHOOLSTIJL TS.hv1b.nl
+       ========================================================================== */
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-hover: #f1f5f9;
+
+      --border: #dfe6f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+
+      /* 3-kleuren nakijksysteem (Groen / Geel / Rood) */
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-soft: #f0fdf4;
+      --green-border: #86efac;
+      --green-text: #14532d;
+
+      --yellow: #d97706;
+      --yellow-bg: #fef3c7;
+      --yellow-soft: #fffbeb;
+      --yellow-border: #fcd34d;
+      --yellow-text: #92400e;
+
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-soft: #fef2f2;
+      --red-border: #fca5a5;
+      --red-text: #7f1d1d;
+
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* ==========================================================================
+       2. STRAKKE BLAUWE TOP HEADER (#1d4ed8) & VAK-DROPDOWN RECHTSBOVEN
+       ========================================================================== */
+    .site-header {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+      border-bottom: 1px solid #1e40af;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 13px 24px;
+      }
+    }
+
+    .brand-title {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title:hover {
+      opacity: 0.92;
+    }
+
+    .subject-menu-wrap {
+      position: relative;
+    }
+
+    .subject-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .subject-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .subject-btn .caret {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+
+    .subject-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 210px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 5px;
+      z-index: 50;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .dropdown-item.active {
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .dropdown-sep {
+      height: 1px;
+      background-color: var(--border);
+      margin: 4px 6px;
+    }
+
+    /* ==========================================================================
+       3. HOOFDCONTAINER & WITTE TABBALK
+       ========================================================================== */
+    .main-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .main-wrap {
+        padding: 20px 24px 56px;
+      }
+    }
+
+    .tabs-bar {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 5px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    @media (min-width: 560px) {
+      .tabs-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. KAARTEN & FILTERBALK
+       ========================================================================== */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 20px 22px;
+      }
+    }
+
+    .filter-card {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (min-width: 720px) {
+      .filter-row {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      min-width: 110px;
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+      text-align: left;
+    }
+
+    .chip:hover {
+      border-color: #93c5fd;
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .chip.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       5. VOORTGANG & SCORE-BADGES
+       ========================================================================== */
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .score-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-green {
+      background-color: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .pill-yellow {
+      background-color: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .pill-red {
+      background-color: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       6. OEFENTOETS VRAAGKAART & 3-KLEUREN NAKIJKMODULE
+       ========================================================================== */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-chapter {
+      background-color: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-neutral {
+      background-color: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .prompt-label {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .prompt-term {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .prompt-term {
+        font-size: 1.52rem;
+      }
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .answer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .answer-input.state-green {
+      border-color: var(--green);
+      background-color: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .answer-input.state-yellow {
+      border-color: var(--yellow);
+      background-color: var(--yellow-soft);
+      color: var(--yellow-text);
+    }
+
+    .answer-input.state-red {
+      border-color: var(--red);
+      background-color: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+
+    .feedback-box.fb-green {
+      background-color: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .feedback-box.fb-yellow {
+      background-color: var(--yellow-soft);
+      border-color: var(--yellow-border);
+      color: var(--yellow-text);
+    }
+
+    .feedback-box.fb-red {
+      background-color: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback-body p {
+      margin: 4px 0 0;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      flex: 1;
+      min-width: 175px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-soft);
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .btn-green {
+      background-color: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .btn-green:hover {
+      background-color: var(--green-bg);
+    }
+
+    .btn-yellow {
+      background-color: var(--yellow-soft);
+      border-color: var(--yellow-border);
+      color: var(--yellow-text);
+    }
+
+    .btn-yellow:hover {
+      background-color: var(--yellow-bg);
+    }
+
+    .btn-red {
+      background-color: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .btn-red:hover {
+      background-color: var(--red-bg);
+    }
+
+    .shortcut-tip {
+      margin: 10px 0 0;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       7. EINDSCHERM (OEFENTOETS & FLASHCARDS)
+       ========================================================================== */
+    .summary-header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .grade-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--primary-soft);
+      border: 3px solid var(--primary);
+      color: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .grade-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .grade-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .summary-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-points-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .summary-legend {
+      margin: 6px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .review-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .review-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .review-heading {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.88rem;
+    }
+
+    .review-item.status-green {
+      background-color: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .review-item.status-yellow {
+      background-color: var(--yellow-soft);
+      border-color: var(--yellow-border);
+    }
+
+    .review-item.status-red {
+      background-color: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .review-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .review-prompt {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .review-correct {
+      color: var(--green-text);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       8. FLASHCARDS (3D-KAART + FOUT / BIJNA / GOED)
+       ========================================================================== */
+    .perspective-wrap {
+      perspective: 1000px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 255px;
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.no-transition {
+      transition: none !important;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-inner {
+        min-height: 290px;
+      }
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-face:hover {
+      border-color: #93c5fd;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background-color: #f8fafc;
+      border-color: #93c5fd;
+    }
+
+    .fc-face-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fc-side-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .flashcard-back .fc-side-tag {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .fc-face-center {
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .fc-face-sub {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .fc-face-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .fc-face-text {
+        font-size: 1.62rem;
+      }
+    }
+
+    .flashcard-back .fc-face-text {
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-back .fc-face-text {
+        font-size: 1.36rem;
+      }
+    }
+
+    .fc-face-hint {
+      text-align: center;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .fc-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-nav-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .fc-nav-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .fc-grade-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       9. BEGRIPPENLIJST & ZELFTEST (WAZIG MAKEN)
+       ========================================================================== */
+    .list-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .list-toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .zelftest-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .list-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .chapter-section {
+      margin-bottom: 16px;
+    }
+
+    .chapter-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .chapter-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background-color: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .glossary-items-box {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      overflow: hidden;
+    }
+
+    .glossary-row {
+      padding: 11px 14px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .glossary-row {
+        grid-template-columns: 35% 65%;
+        gap: 14px;
+        align-items: baseline;
+      }
+    }
+
+    .glossary-row:last-child {
+      border-bottom: none;
+    }
+
+    .glossary-row:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .glossary-row.is-zelftest-row {
+      cursor: pointer;
+    }
+
+    .glossary-term {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.91rem;
+    }
+
+    .glossary-def {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      transition: filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .glossary-def.is-blurred {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.72;
+    }
+
+    /* ==========================================================================
+       10. PODCAST (RUSTIG 2-KOLOMS OVERZICHT + AUDIOSPELER)
+       ========================================================================== */
+    .podcast-player-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .podcast-player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .podcast-now-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .podcast-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .podcast-sub {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .speed-btn {
+      padding: 5px 9px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .speed-btn:hover {
+      background-color: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .speed-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .scrubber-wrap {
+      margin-bottom: 12px;
+    }
+
+    .scrubber-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #dbeafe;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .scrubber-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    .scrubber-range::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      border: 2px solid #ffffff;
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .audio-notice {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--yellow-soft);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow-text);
+      font-size: 0.82rem;
+    }
+
+    .audio-notice code {
+      background-color: rgba(146, 64, 14, 0.1);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .episodes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .episode-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+      width: 100%;
+    }
+
+    .episode-card:hover {
+      border-color: #93c5fd;
+      background-color: var(--primary-soft);
+    }
+
+    .episode-card.active {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .ep-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ep-num {
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .episode-card.active .ep-num {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .ep-file-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .ep-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .ep-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       11. VOETTEKST
+       ========================================================================== */
+    .site-footer {
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto 0;
+      padding: 0 16px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. STRAKKE BLAUWE TOP HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-title">TS.hv1b.nl</a>
+
+      <div class="subject-menu-wrap" id="subjectMenuWrap">
+        <button
+          type="button"
+          class="subject-btn"
+          id="subjectMenuBtn"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>Geschiedenis</span>
+          <span class="caret" aria-hidden="true">&#9662;</span>
+        </button>
+
+        <div class="subject-dropdown hidden" id="subjectDropdown" role="menu">
+          <a href="index.html" class="dropdown-item" role="menuitem">
+            <span>Home</span>
+          </a>
+          <div class="dropdown-sep"></div>
+          <a href="frans.html" class="dropdown-item" role="menuitem">
+            <span>Frans</span>
+          </a>
+          <a href="geschiedenis.html" class="dropdown-item active" role="menuitem">
+            <span>Geschiedenis</span>
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <!-- ================================================================
+               TOEKOMSTIGE VAKKEN:
+               Voeg hier later eenvoudig nieuwe vakken toe door een regel zoals
+               hieronder te kopiëren en aan te passen:
+               <a href="biologie.html" class="dropdown-item" role="menuitem">
+                 <span>Biologie</span>
+               </a>
+               ================================================================ -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+
+    <!-- ==================== 2. WITTE TABBALK (4 TABS) ==================== -->
+    <nav class="tabs-bar" id="modeTabs" aria-label="Leeronderdeel">
+      <button type="button" class="tab-btn active" data-mode="oefentoets">Oefentoets</button>
+      <button type="button" class="tab-btn" data-mode="flashcards">Flashcards</button>
+      <button type="button" class="tab-btn" data-mode="begrippenlijst">Begrippenlijst</button>
+      <button type="button" class="tab-btn" data-mode="podcast">Podcast</button>
+    </nav>
+
+    <!-- ========================================================================
+         TAB 1: OEFENTOETS (OORSPRONKELIJKE 3-RIJEN FILTERKAART & NAKIJKOPZET)
+         ======================================================================== -->
+    <section id="view-oefentoets" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card filter-card">
+        <div class="filter-row">
+          <span class="filter-label">Onderdeel:</span>
+          <div class="chip-group" id="quiz-part-chips">
+            <button type="button" class="chip active" data-part="questions">Alleen oefenvragen</button>
+            <button type="button" class="chip" data-part="terms">Alleen begrippen</button>
+            <button type="button" class="chip" data-part="both">Begrippen &amp; Vragen</button>
+            <button type="button" class="chip" data-part="final">Toets alle hoofdstukken</button>
+          </div>
+        </div>
+        <div class="filter-row" id="quiz-chapter-row">
+          <span class="filter-label">Hoofdstuk:</span>
+          <div class="chip-group" id="quiz-chapter-chips"></div>
+        </div>
+        <div class="filter-row hidden" id="quiz-direction-row">
+          <span class="filter-label">Richting:</span>
+          <div class="chip-group" id="quiz-dir-chips">
+            <button type="button" class="chip active" data-dir="term-to-def">Begrip → Betekenis</button>
+            <button type="button" class="chip" data-dir="def-to-term">Betekenis → Begrip</button>
+            <button type="button" class="chip" data-dir="both">Beide</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voortgang -->
+      <div class="card" id="quiz-progress-card">
+        <div class="progress-top">
+          <span class="progress-title" id="quiz-counter">Vraag 1 van 25</span>
+          <div class="score-pills">
+            <span class="pill pill-green" id="quiz-pill-green">Goed: 0</span>
+            <span class="pill pill-yellow" id="quiz-pill-yellow">Bijna: 0</span>
+            <span class="pill pill-red" id="quiz-pill-red">Fout: 0</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Actieve Vraag -->
+      <div class="card" id="quiz-question-card">
+        <div class="badges-row" id="quiz-badges"></div>
+        <p class="prompt-label" id="quiz-prompt-label">Beantwoord de vraag:</p>
+        <div class="prompt-term" id="quiz-prompt-term"></div>
+
+        <label for="quiz-answer-input" class="sr-only">Jouw antwoord</label>
+        <input
+          type="text"
+          id="quiz-answer-input"
+          class="answer-input"
+          placeholder="Typ hier je antwoord..."
+          autocomplete="off"
+        />
+
+        <div id="quiz-feedback-box" class="feedback-box hidden"></div>
+
+        <div class="action-row" id="quiz-action-row">
+          <button type="button" class="btn btn-primary" id="quiz-submit-btn">Nakijken</button>
+          <button type="button" class="btn btn-secondary" id="quiz-skip-btn">Weet ik niet</button>
+        </div>
+
+        <p class="shortcut-tip">Sneltoets: druk op <kbd>Enter</kbd> om na te kijken of door te gaan</p>
+      </div>
+
+      <!-- Eindrapport Oefentoets -->
+      <div class="card hidden" id="quiz-summary-card">
+        <div class="summary-header">
+          <div class="grade-circle">
+            <span class="grade-value" id="quiz-grade-value">1,0</span>
+            <span class="grade-label">Cijfer</span>
+          </div>
+          <h2 class="summary-title">Oefentoets afgerond!</h2>
+          <p class="summary-subtitle" id="quiz-summary-subtitle"></p>
+          <div class="summary-points-pill" id="quiz-points-pill"></div>
+          <p class="summary-legend">Goed = 1 pt · Bijna = 0,5 pt · Fout = 0 pt</p>
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="quiz-retry-missed-btn">Foute / bijna vragen herhalen</button>
+            <button type="button" class="btn btn-secondary" id="quiz-restart-btn">Opnieuw oefenen</button>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <div class="review-header-bar">
+            <h3 class="review-heading">Overzicht van je antwoorden</h3>
+            <div class="chip-group" id="quiz-review-filter">
+              <button type="button" class="chip active" data-rfilter="all">Alles</button>
+              <button type="button" class="chip" data-rfilter="missed">Alleen fout &amp; bijna</button>
+            </div>
+          </div>
+          <div class="review-list" id="quiz-review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: FLASHCARDS
+         ======================================================================== -->
+    <section id="view-flashcards" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card filter-card">
+        <div class="filter-row">
+          <span class="filter-label">Hoofdstuk:</span>
+          <div class="chip-group" id="fc-chapter-chips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Richting:</span>
+          <div class="chip-group" id="fc-dir-chips">
+            <button type="button" class="chip active" data-dir="term-to-def">Begrip → Betekenis</button>
+            <button type="button" class="chip" data-dir="def-to-term">Betekenis → Begrip</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voortgang & Tellers (Goed / Bijna / Fout) -->
+      <div class="card" id="fc-progress-card">
+        <div class="progress-top">
+          <span class="progress-title" id="fc-counter">Kaart 1 van 141</span>
+          <div class="score-pills">
+            <span class="pill pill-green" id="fc-pill-green">Goed: 0</span>
+            <span class="pill pill-yellow" id="fc-pill-yellow">Bijna: 0</span>
+            <span class="pill pill-red" id="fc-pill-red">Fout: 0</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="fc-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 3D Flashcard + Knoppen -->
+      <div id="fc-stage-wrap" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="perspective-wrap">
+          <div class="flashcard-inner" id="fc-card-inner" tabindex="0" role="button" aria-label="Klik om kaart om te draaien">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-face-top">
+                <span class="badge badge-chapter" id="fc-front-chapter"></span>
+                <span class="fc-side-tag" id="fc-front-side">Begrip</span>
+              </div>
+              <div class="fc-face-center">
+                <p class="fc-face-sub" id="fc-front-sub">Begrip</p>
+                <div class="fc-face-text" id="fc-front-text"></div>
+              </div>
+              <div class="fc-face-hint">Klik op de kaart of druk op Spatie om om te draaien</div>
+            </div>
+
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-face-top">
+                <span class="badge badge-chapter" id="fc-back-chapter"></span>
+                <span class="fc-side-tag" id="fc-back-side">Betekenis</span>
+              </div>
+              <div class="fc-face-center">
+                <p class="fc-face-sub" id="fc-back-sub">Betekenis</p>
+                <div class="fc-face-text" id="fc-back-text"></div>
+              </div>
+              <div class="fc-face-hint">Beoordeel jezelf hieronder (1 = Fout · 2 = Bijna · 3 = Goed)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fc-controls-bar">
+          <div class="fc-grade-grid">
+            <button type="button" class="btn btn-red" id="fc-btn-fout">Fout (1)</button>
+            <button type="button" class="btn btn-yellow" id="fc-btn-bijna">Bijna (2)</button>
+            <button type="button" class="btn btn-green" id="fc-btn-goed">Goed (3)</button>
+          </div>
+          <div class="fc-nav-row">
+            <button type="button" class="btn btn-secondary" id="fc-prev-btn">← Vorige</button>
+            <button type="button" class="btn btn-secondary" id="fc-flip-btn">Omdraaien (Spatie)</button>
+            <button type="button" class="btn btn-secondary" id="fc-shuffle-btn">Husselen</button>
+            <button type="button" class="btn btn-secondary" id="fc-next-btn">Volgende →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eindscherm Flashcards -->
+      <div class="card hidden" id="fc-summary-card">
+        <div class="summary-header">
+          <h2 class="summary-title">Flashcards afgerond!</h2>
+          <p class="summary-subtitle" id="fc-summary-subtitle"></p>
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="fc-retry-missed-btn">Fout &amp; Bijna opnieuw oefenen</button>
+            <button type="button" class="btn btn-secondary" id="fc-restart-btn">Alle kaarten opnieuw</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: BEGRIPPENLIJST
+         ======================================================================== -->
+    <section id="view-begrippenlijst" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card filter-card">
+        <div class="filter-row">
+          <span class="filter-label">Hoofdstuk:</span>
+          <div class="chip-group" id="list-chapter-chips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="list-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+            </svg>
+            <label for="list-search-input" class="sr-only">Zoek op begrip of betekenis</label>
+            <input
+              type="search"
+              id="list-search-input"
+              class="search-input"
+              placeholder="Zoek op begrip of betekenis..."
+            />
+          </div>
+
+          <div class="zelftest-controls">
+            <button type="button" class="btn btn-secondary" id="zelftest-toggle-btn">Zelftest (wazig maken)</button>
+            <button type="button" class="btn btn-secondary hidden" id="zelftest-reveal-all-btn">Alles scherp</button>
+          </div>
+        </div>
+
+        <div class="list-meta">
+          <span id="list-count-text">141 begrippen weergegeven</span>
+          <span id="zelftest-hint" class="hidden" style="color:var(--primary-dark); font-weight:600;">
+            Klik op een rij om de betekenis scherp of weer wazig te maken
+          </span>
+        </div>
+
+        <div id="glossary-sections-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: PODCAST
+         ======================================================================== -->
+    <section id="view-podcast" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="podcast-player-card">
+        <div class="podcast-player-top">
+          <div>
+            <div class="podcast-now-label" id="pod-chapter-badge">Aflevering 1 · Hoofdstuk A</div>
+            <h2 class="podcast-title" id="pod-current-title">Hoofdstuk A</h2>
+            <p class="podcast-sub" id="pod-current-desc">Verhalen over mensen van vroeger en nu &amp; Reizen door de tijd</p>
+          </div>
+
+          <div class="speed-group" id="pod-speed-group" role="group" aria-label="Afspeelsnelheid">
+            <button type="button" class="speed-btn" data-speed="0.8">0.8x</button>
+            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+            <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+            <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+          </div>
+        </div>
+
+        <div class="scrubber-wrap">
+          <label for="pod-scrubber" class="sr-only">Voortgang audio</label>
+          <input type="range" id="pod-scrubber" class="scrubber-range" min="0" max="100" value="0" step="0.1" />
+          <div class="time-row">
+            <span id="pod-time-current">00:00</span>
+            <span id="pod-time-total">00:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="btn btn-secondary" id="pod-back15-btn">-15s</button>
+          <button type="button" class="btn btn-primary" id="pod-play-btn" style="flex:0 1 auto; min-width:140px;">Afspelen</button>
+          <button type="button" class="btn btn-secondary" id="pod-fwd15-btn">+15s</button>
+        </div>
+
+        <div class="audio-notice hidden" id="pod-error-notice">
+          Audiobestand <code id="pod-error-file">aflevering1.mp3</code> kon nog niet worden geladen. Plaats het MP3-bestand in dezelfde map als <code>geschiedenis.html</code>.
+        </div>
+
+        <audio id="pod-audio" preload="metadata"></audio>
+      </div>
+
+      <div class="card">
+        <div class="progress-top" style="margin-bottom:4px;">
+          <span class="progress-title">Alle podcast-afleveringen (6 hoofdstukken)</span>
+          <span style="font-size:0.78rem; color:var(--text-muted);">Klik op een aflevering om te luisteren</span>
+        </div>
+        <div class="episodes-grid" id="pod-episodes-grid"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">
+    TS.hv1b.nl – Oefenomgeving Geschiedenis (HV1B)
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      "use strict";
+
+      /**
+       * =========================================================================
+       * 1. HOOFDSTUKINDELING (EXACTE TITELS)
+       * =========================================================================
+       */
+      const CHAPTERS = [
+        { id: "A1", title: "A1: Verhalen over mensen van vroeger en nu" },
+        { id: "A2", title: "A2: Reizen door de tijd" },
+        { id: "B1", title: "B1: Jagers & Boeren" },
+        { id: "B2", title: "B2: Grieken & Romeinen" },
+        { id: "B3", title: "B3: Monniken & Ridders" },
+        { id: "B4", title: "B4: Steden & Staten" }
+      ];
+
+      /**
+       * =========================================================================
+       * 2. VOLLEDIGE BEGRIPPENLIJST (EXACT 141 BEGRIPPEN)
+       *    - A1: 13 | A2: 11 | B1: 16 | B2: 43 | B3: 34 | B4: 24 => Totaal: 141
+       * =========================================================================
+       */
+      const TERMS_DATA = [
+        // ==================== Hoofdstuk A1 (13) ====================
+        { chapter: "A1", term: "betrouwbare bron", def: "Een bron waarvan je weet dat die de waarheid spreekt en niet vervalst is" },
+        { chapter: "A1", term: "bron", def: "Voorwerp of tekst dat/die gebruikt wordt om iets over het verleden te weten te komen" },
+        { chapter: "A1", term: "cultuur", def: "Alles wat te maken heeft met wat mensen bedenken, waar ze in geloven, wat hun gewoonten zijn en wat ze mooi of lelijk vinden" },
+        { chapter: "A1", term: "economie", def: "Alles wat te maken heeft met werk, handel, geld en dingen maken. Als het daarmee goed gaat, wordt gezegd dat het goed gaat met 'de economie'" },
+        { chapter: "A1", term: "geheugenverlies", def: "Toestand waarin je je niets kunt herinneren" },
+        { chapter: "A1", term: "geschiedenis", def: "Betrouwbare kennis over het verleden van mensen" },
+        { chapter: "A1", term: "geschreven bron", def: "Bron die bestaat uit een geschreven tekst" },
+        { chapter: "A1", term: "homo sapiens", def: "Denkende mens, de mensensoort die sinds 300.000 jaar de aarde bevolkt" },
+        { chapter: "A1", term: "mysterie", def: "Vraag die nooit echt is opgelost, iets waarover je in het duister tast" },
+        { chapter: "A1", term: "ongeschreven bron", def: "Bron die bestaat uit een voorwerp waarop niets is geschreven" },
+        { chapter: "A1", term: "politiek", def: "Alles wat te maken heeft met besturen, macht uitoefenen en conflicten of oorlogen uitvechten" },
+        { chapter: "A1", term: "sociaal", def: "Alles wat gaat over het samenleven van mensen met elkaar" },
+        { chapter: "A1", term: "voorspellen", def: "Aangeven wat er in de toekomst zal gebeuren" },
+
+        // ==================== Hoofdstuk A2 (11) ====================
+        { chapter: "A2", term: "eeuw", def: "Periode van honderd jaar" },
+        { chapter: "A2", term: "jaartelling", def: "Nummeren van jaren om te kunnen vastleggen wanneer iets gebeurd is" },
+        { chapter: "A2", term: "keerpunt", def: "Gebeurtenis die iets belangrijk verandert waardoor de tijd erna heel anders is dan de tijd ervóór" },
+        { chapter: "A2", term: "Middeleeuwen", def: "Periode van 500 tot 1500 n.C." },
+        { chapter: "A2", term: "Moderne Tijd", def: "Periode vanaf 1800 n.C." },
+        { chapter: "A2", term: "Oudheid", def: "Periode van ongeveer 3000 v.C. tot ongeveer 500 n.C." },
+        { chapter: "A2", term: "periode", def: "Een tijdsduur met bepaalde gemeenschappelijke kenmerken. We kennen vijf perioden: Prehistorie, Oudheid, Middeleeuwen, Vroegmoderne Tijd en Moderne Tijd" },
+        { chapter: "A2", term: "Prehistorie", def: "Eerste periode in de geschiedenis van de mensheid, vanaf ongeveer 300.000 v.C. tot ongeveer 3000 v.C. Tijd waaruit geen geschreven bronnen bestaan" },
+        { chapter: "A2", term: "tijdvak", def: "Afdeling in de tijd waarmee de geschiedenis ingedeeld kan worden. We kennen in Nederland tien tijdvakken" },
+        { chapter: "A2", term: "vroegmiddeleeuws", def: "Behorend tot de eerste helft van de Middeleeuwen: tijdvak 3, de tijd van 500 tot 1000 n.C." },
+        { chapter: "A2", term: "Vroegmoderne Tijd", def: "De periode van 1500 tot 1800 n.C." },
+
+        // ==================== Hoofdstuk B1 (16) ====================
+        { chapter: "B1", term: "archeoloog", def: "Iemand die met opgravingen het verleden onderzoekt" },
+        { chapter: "B1", term: "aardewerk", def: "Uit gebakken klei gemaakte schalen, vazen, schotels, borden, enzovoort" },
+        { chapter: "B1", term: "bevolkingsgroei", def: "Toename van het aantal mensen dat ergens woont, ofwel doordat er meer mensen worden geboren dan er overlijden, ofwel doordat migranten ergens komen wonen" },
+        { chapter: "B1", term: "cultuur", def: "Alles wat te maken heeft met wat mensen bedenken, waar ze in geloven, wat hun gewoonten zijn en wat ze mooi of lelijk vinden" },
+        { chapter: "B1", term: "jager-verzamelaar", def: "Iemand die leeft van jacht en voedsel verzamelen in de natuur" },
+        { chapter: "B1", term: "landbouw", def: "Gebruik van grond om aan voedsel te komen: door akkers aan te leggen of door vee te houden" },
+        { chapter: "B1", term: "natuur", def: "Alles wat vanzelf ontstaat en groeit zonder dat mensen zich ermee bemoeien" },
+        { chapter: "B1", term: "nieuwe steentijd", def: "Deel van de steentijd waarin de landbouw was uitgevonden" },
+        { chapter: "B1", term: "nomade", def: "Iemand die rondtrekt zonder vaste woonplaats" },
+        { chapter: "B1", term: "ongeschreven bron", def: "Bron die bestaat uit een voorwerp waarop niets is geschreven" },
+        { chapter: "B1", term: "opgraving", def: "Onderzoek in de bodem dat door een archeoloog wordt gedaan" },
+        { chapter: "B1", term: "oude steentijd", def: "Deel van de steentijd voordat de landbouw was uitgevonden en waarin mensen dus leefden als jagers-verzamelaars" },
+        { chapter: "B1", term: "polijsten", def: "Glad schuren en glanzend maken" },
+        { chapter: "B1", term: "prehistorisch", def: "Wat hoort bij de tijd voordat het schrift werd uitgevonden" },
+        { chapter: "B1", term: "reconstructie", def: "Iets precies zo proberen na te maken als het ooit geweest is" },
+        { chapter: "B1", term: "steentijd", def: "Periode voor de uitvinding van metalen zoals brons en ijzer, waarin de mensen gebruiksvoorwerpen van steen maakten, maar ook van hout, leer, botten, enzovoort" },
+
+        // ==================== Hoofdstuk B2 (43) ====================
+        { chapter: "B2", term: "ambachtsman", def: "Iemand die met handwerk een product maakt in een klein eigen bedrijf" },
+        { chapter: "B2", term: "amfitheater", def: "Romeins stadion waarin (bijvoorbeeld) gladiatorengevechten werden gehouden" },
+        { chapter: "B2", term: "aquaduct", def: "Romeinse waterleiding waarmee water naar steden werd aangevoerd, soms over lange bruggen" },
+        { chapter: "B2", term: "barbaar", def: "Woord waarmee de Romeinen niet-Romeinen aanduidden. Zij vonden barbaren 'wild' en 'onbeschaafd'" },
+        { chapter: "B2", term: "beschermeling", def: "Iemand die afhankelijk is van de hulp van een rijke of aanzienlijke medeburger" },
+        { chapter: "B2", term: "bestuur", def: "Leidinggeven aan een land of een bedrijf; aanwijzingen geven voor hoe dingen moeten worden gedaan" },
+        { chapter: "B2", term: "bondgenoot", def: "Een persoon, volk of land die/dat een andere persoon, volk of land helpt in een strijd" },
+        { chapter: "B2", term: "bron", def: "Voorwerp of tekst dat/die gebruikt wordt om iets over het verleden te weten te komen" },
+        { chapter: "B2", term: "brood en spelen", def: "Uitdrukking waarmee de Romeinen benoemden wat ze voor de armen deden: voedsel geven en shows organiseren in amfitheaters. Wordt gebruikt om te duidelijk maken hoe je een volk rustig kunt houden: genoeg eten en vrijetijdsbesteding" },
+        { chapter: "B2", term: "circus", def: "Romeinse langwerpige renbaan" },
+        { chapter: "B2", term: "cultuur", def: "Alles wat te maken heeft met wat mensen bedenken, waar ze in geloven, wat hun gewoonten zijn en wat ze mooi of lelijk vinden" },
+        { chapter: "B2", term: "dienstplicht", def: "Verplichting om als burger een bepaalde tijd in het leger te dienen" },
+        { chapter: "B2", term: "forum", def: "Centraal plein in een Romeinse stad" },
+        { chapter: "B2", term: "geld", def: "Ruilmiddel met een vaste waarde waardoor kopen en verkopen gemakkelijk wordt" },
+        { chapter: "B2", term: "gladiator", def: "Romeinse slaaf die als zwaardvechter was opgeleid om het publiek te vermaken" },
+        { chapter: "B2", term: "grootgrondbezitter", def: "Iemand die een groot stuk grond (landgoed of domein) in bezit heeft" },
+        { chapter: "B2", term: "handel", def: "Uitwisseling van goederen door te ruilen of door met geld te betalen" },
+        { chapter: "B2", term: "inscriptie", def: "In steen gebeiteld opschrift" },
+        { chapter: "B2", term: "kolonie", def: "Gebied dat door een ander land is veroverd en wordt bestuurd, of een Romeinse nederzetting voor oud-soldaten" },
+        { chapter: "B2", term: "koopman", def: "Iemand die leeft van handel" },
+        { chapter: "B2", term: "landbouw", def: "Gebruik van grond om aan voedsel te komen: door akkers aan te leggen of door vee te houden" },
+        { chapter: "B2", term: "landgoed", def: "Een groot stuk grond in handen van één bezitter: grootgrondbezit of domein" },
+        { chapter: "B2", term: "legioensoldaat / legioen", aliases: ["legioensoldaat", "legioen"], def: "Legerafdeling van de Romeinen van ongeveer 5000 man" },
+        { chapter: "B2", term: "liefdadigheid", def: "Goed willen doen voor andere mensen zonder dat je daar zelf beter van wordt" },
+        { chapter: "B2", term: "limes", def: "Latijns woord voor de grens van het Romeinse Rijk met een sterke verdedigingslinie" },
+        { chapter: "B2", term: "markt", def: "Plaats waar producten voor de verkoop worden aangeboden" },
+        { chapter: "B2", term: "middel van bestaan", def: "Datgene waar je van leeft, waar je je brood mee verdient" },
+        { chapter: "B2", term: "oproer", def: "Verzet tegen de leiders van de samenleving, niet gehoorzamen aan het bestuur" },
+        { chapter: "B2", term: "organiseren", def: "Dingen goed regelen en op elkaar afstemmen zodat een taak of bestuur goed verloopt" },
+        { chapter: "B2", term: "proletariër", def: "Arme Romeinse burger zonder bezit, die alleen zijn kinderen als bezit had" },
+        { chapter: "B2", term: "provincie", def: "Door de Romeinen veroverd gebied buiten Italië" },
+        { chapter: "B2", term: "reconstructie", def: "Iets precies zo proberen na te maken als het ooit geweest is" },
+        { chapter: "B2", term: "slaaf", def: "Mens die beschouwd wordt als het eigendom van een ander mens en dus ook verkocht kan worden" },
+        { chapter: "B2", term: "slavernij", def: "Het bestaan en houden van slaven" },
+        { chapter: "B2", term: "sociaal", def: "Alles wat gaat over het samenleven van mensen met elkaar" },
+        { chapter: "B2", term: "techniek", def: "Kennis en vaardigheden om hulpmiddelen, werktuigen en bouwwerken te maken" },
+        { chapter: "B2", term: "theater", def: "Bouwwerk bedoeld voor toneelvoorstellingen of muziekuitvoeringen" },
+        { chapter: "B2", term: "thermen", def: "Romeins openbaar badhuis met koude, lauwen en warme baden en sauna's" },
+        { chapter: "B2", term: "verdedigingslinie", def: "Langs een lijn opgestelde verdedigingswerken, zoals burchten, muren, palissades, enzovoort, bedoeld om vijanden buiten een bepaald gebied te houden" },
+        { chapter: "B2", term: "voedseluitdeling", def: "Voedsel geven aan armen die het zelf niet kunnen kopen" },
+        { chapter: "B2", term: "wagenrennen", def: "Wedstrijden waarbij door twee of meer paarden getrokken wagens om het hardst probeerden te rijden" },
+        { chapter: "B2", term: "wegennet", def: "Een stelsel van goed op elkaar aansluitende wegen waardoor een geheel land of gebied bereikbaar is" },
+        { chapter: "B2", term: "wreed", def: "Opzettelijk anderen pijn doen zonder goede reden" },
+
+        // ==================== Hoofdstuk B3 (34) ====================
+        { chapter: "B3", term: "adel", def: "Groep mensen die voorrechten heeft boven gewone mensen en zich daarom beschouwt als stand" },
+        { chapter: "B3", term: "autarkie", def: "Zelf in alles voorzien wat je nodig hebt, zonder handel te drijven" },
+        { chapter: "B3", term: "bisschop", def: "Hogere geestelijke in de rooms-katholieke kerk die leidinggeeft aan een gebied" },
+        { chapter: "B3", term: "braak", def: "Onbewerkt, niet beplant" },
+        { chapter: "B3", term: "burcht", def: "Versterkte plaats, ommuring. Woonplaats van een edele" },
+        { chapter: "B3", term: "christendom", def: "Godsdienst die draait om het geloof in God en Jezus Christus" },
+        { chapter: "B3", term: "cultuur", def: "Alles wat te maken heeft met wat mensen bedenken, waar ze in geloven, wat hun gewoonten zijn en wat ze mooi of lelijk vinden" },
+        { chapter: "B3", term: "domein", def: "Landbezit van een heer dat bestond uit een dorp of meerdere dorpen met boerderijen en hun bijbehorende akkers en woeste grond" },
+        { chapter: "B3", term: "drieslagstelsel", def: "Manier van landbouw bedrijven waarbij een derde van de grond voor zomergraan, een derde voor wintergraan en een derde als braak liggende grond werd gebruikt, met elk jaar een wisseling" },
+        { chapter: "B3", term: "edele", def: "Iemand die als grondbezitter voorrechten heeft boven het gewone volk en vaak denkt dat zijn familie uit betere mensen bestaat" },
+        { chapter: "B3", term: "eigenerfde", def: "Boer die in het bezit is van zijn eigen grond" },
+        { chapter: "B3", term: "esdorp", def: "Middeleeuws dorp omgeven door akkers (essen) en gemeenschappelijke woeste grond" },
+        { chapter: "B3", term: "geestelijkheid", def: "Stand van mensen die hun hele leven bezig zijn met de christelijke godsdienst" },
+        { chapter: "B3", term: "heer", def: "Edele grondbezitter die de baas was in een bepaald domein" },
+        { chapter: "B3", term: "herendienst", def: "Taak die een horige moest uitvoeren op een domein" },
+        { chapter: "B3", term: "hof", def: "Omheind stuk grond waarop de belangrijkste gebouwen van een domein stonden" },
+        { chapter: "B3", term: "hofstelsel", def: "Systeem van domeinen met horigen, waarin een hof het centrale punt was" },
+        { chapter: "B3", term: "horige", def: "Onvrije boer die bij een domein hoort en die onderhorig is aan een heer" },
+        { chapter: "B3", term: "klooster", def: "Groot gebouw waarin monniken samenwonen" },
+        { chapter: "B3", term: "koopman", def: "Iemand die leeft van handel" },
+        { chapter: "B3", term: "monnik", def: "Iemand die zijn hele leven besteedt aan de christelijke godsdienst en woont in een klooster" },
+        { chapter: "B3", term: "onderhorig", def: "Onderhorig zijn: moeten doen wat iemand anders zegt" },
+        { chapter: "B3", term: "palissade", def: "Afrastering of omheining gemaakt van puntige palen naast elkaar in de grond" },
+        { chapter: "B3", term: "plicht", def: "Iets wat iemand moet doen" },
+        { chapter: "B3", term: "priester", def: "Iemand die contact met de goden of met God onderhoudt" },
+        { chapter: "B3", term: "reconstructie", def: "Iets precies zo proberen na te maken als het ooit geweest is" },
+        { chapter: "B3", term: "rentmeester", def: "Iemand die een landgoed of domein voor de eigenaar beheert" },
+        { chapter: "B3", term: "ridder", def: "Gewapende ruiter. In de Middeleeuwen meestal een edelman" },
+        { chapter: "B3", term: "stand", def: "Groep mensen die zich verheven voelt boven de 'gewone mensen' en op hen neerkijkt" },
+        { chapter: "B3", term: "vrijheid", def: "Kunnen doen wat je zelf wilt. Kunnen gaan en staan waar je wilt" },
+        { chapter: "B3", term: "vruchtbaarheid", def: "De mate waarin een stuk land in staat is landbouwproducten op te leveren omdat de goede stoffen in de grond zitten" },
+        { chapter: "B3", term: "wegennet", def: "Een stelsel van goed op elkaar aansluitende wegen waardoor een geheel land of gebied bereikbaar is" },
+        { chapter: "B3", term: "welvarend", def: "Rijk voorzien van alles wat je nodig hebt" },
+        { chapter: "B3", term: "woeste grond", def: "Grond die niet door mensen is bewerkt, zoals bos, heide of moeras" },
+
+        // ==================== Hoofdstuk B4 (24) ====================
+        { chapter: "B4", term: "adel", def: "Groep mensen die voorrechten heeft boven gewone mensen en zich daarom beschouwt als stand" },
+        { chapter: "B4", term: "ambachtsman", def: "Iemand die met handwerk een product maakt in een klein eigen bedrijf" },
+        { chapter: "B4", term: "bankier", def: "Iemand die zich bezighoudt met geldhandel, zoals wisselen van munten of verstrekken van leningen" },
+        { chapter: "B4", term: "burger", def: "Iemand die volop meetelt als lid van een samenleving en gelijkwaardig is aan andere leden van die samenleving" },
+        { chapter: "B4", term: "derde stand", def: "Groep van rijke en welvarende burgers die net als de adel en de geestelijkheid voorrechten had boven de 'gewone mensen'" },
+        { chapter: "B4", term: "economie", def: "Alles wat te maken heeft met werk, handel, geld en dingen maken" },
+        { chapter: "B4", term: "geestelijkheid", def: "Stand van mensen die hun hele leven bezig zijn met de christelijke godsdienst" },
+        { chapter: "B4", term: "geld", def: "Ruilmiddel met een vaste waarde waardoor kopen en verkopen gemakkelijk wordt" },
+        { chapter: "B4", term: "gezel", def: "Iemand die een vak goed kent, maar nog geen eigen bedrijf mag vestigen" },
+        { chapter: "B4", term: "gilde", def: "Vereniging van mensen die hetzelfde beroep uitoefenen in de Middeleeuwen" },
+        { chapter: "B4", term: "handel", def: "Uitwisseling van goederen door te ruilen of door met geld te betalen" },
+        { chapter: "B4", term: "handelaar", def: "Iemand die zich bezighoudt met handel" },
+        { chapter: "B4", term: "handelscentrum", def: "Middelpunt van handel waar veel handelsroutes samenkomen" },
+        { chapter: "B4", term: "jaarmarkt", def: "Grootschalige markt die eens per jaar gehouden wordt" },
+        { chapter: "B4", term: "kathedraal", def: "Belangrijk kerkgebouw waarin een bisschop gevestigd is" },
+        { chapter: "B4", term: "koopman", def: "Iemand die leeft van handel" },
+        { chapter: "B4", term: "leerling", def: "Iemand die bezig is (een vak) te leren" },
+        { chapter: "B4", term: "meester", def: "Iemand die een vak heel goed beheerst en dat bewezen heeft door een meesterstuk te maken" },
+        { chapter: "B4", term: "meesterstuk", def: "Werkstuk waaruit blijkt dat iemand een vak door en door kent" },
+        { chapter: "B4", term: "neerkijken", def: "Letterlijk: naar beneden kijken. Minachtend kijken, je beter voelen dan een ander" },
+        { chapter: "B4", term: "sociaal", def: "Alles wat gaat over het samenleven van mensen met elkaar" },
+        { chapter: "B4", term: "specialiseren", def: "Een bepaald vak of vakonderdeel heel goed leren en je alleen daarmee bezighouden" },
+        { chapter: "B4", term: "stadsmuur", def: "Om een stad gebouwde muur om de stad tegen vijanden te kunnen verdedigen" },
+        { chapter: "B4", term: "stadsrekening", def: "Boek of schrift waarin de inkomsten en uitgaven van een stad werden opgeschreven" }
+      ];
+
+      /**
+       * =========================================================================
+       * 3. ALLE 50 OEFENTOETSVRAGEN MET TREFWOORDENLIJSTEN VOOR AUTOMATISCH NAKIJKEN
+       *    - 5 voor Hoofdstuk A, B1, B2, B3, B4 (= 25)
+       *    - 25 voor Toets alle hoofdstukken (= 25)
+       * =========================================================================
+       */
+      const CHAPTER_QUESTIONS = [
+        // Hoofdstuk A (5)
+        {
+          chapter: "A",
+          chapterLabel: "Hoofdstuk A",
+          question: "Wat is het verschil tussen een geschreven bron en een ongeschreven bron?",
+          answer: "Een geschreven bron bevat tekst/schrift, een ongeschreven bron niet (zoals gebruiksvoorwerpen of gebouwen).",
+          keywords: ["tekst", "schrift", "geschreven", "voorwerp", "gebouw", "niet"]
+        },
+        {
+          chapter: "A",
+          chapterLabel: "Hoofdstuk A",
+          question: "Hoeveel jaren zitten er in één eeuw?",
+          answer: "100 jaar.",
+          keywords: ["100", "honderd"]
+        },
+        {
+          chapter: "A",
+          chapterLabel: "Hoofdstuk A",
+          question: "In welk historisch tijdvak bevindt de tijd van ridders en kloosters zich?",
+          answer: "De Middeleeuwen (500-1500).",
+          keywords: ["middeleeuwen", "monniken", "ridders"]
+        },
+        {
+          chapter: "A",
+          chapterLabel: "Hoofdstuk A",
+          question: "Wat is de wetenschappelijke naam voor de moderne mens?",
+          answer: "Homo sapiens.",
+          keywords: ["homo", "sapiens"]
+        },
+        {
+          chapter: "A",
+          chapterLabel: "Hoofdstuk A",
+          question: "Wat wordt er bedoeld met een 'keerpunt' in de geschiedenis?",
+          answer: "Een moment waarop de loop van de geschiedenis drastisch verandert.",
+          keywords: ["verandert", "verandering", "anders", "gebeurtenis", "moment"]
+        },
+
+        // Hoofdstuk B1 (5)
+        {
+          chapter: "B1",
+          chapterLabel: "Hoofdstuk B1",
+          question: "Hoe leefden mensen in de oude steentijd?",
+          answer: "Als rondtrekkende jagers-verzamelaars.",
+          keywords: ["jagers", "verzamelaars", "jager", "verzamelaar", "rondtrekkend", "nomaden"]
+        },
+        {
+          chapter: "B1",
+          chapterLabel: "Hoofdstuk B1",
+          question: "Welke grote verandering vond er plaats rond 10.000 v.C.?",
+          answer: "De uitvinding van de landbouw (de landbouwrevolutie).",
+          keywords: ["landbouw", "akkerbouw", "veeteelt", "landbouwrevolutie"]
+        },
+        {
+          chapter: "B1",
+          chapterLabel: "Hoofdstuk B1",
+          question: "Wat is een archeoloog?",
+          answer: "Een wetenschapper die overblijfselen uit het verleden opgraaft en onderzoekt.",
+          keywords: ["opgraving", "opgravingen", "opgraaft", "bodem", "verleden", "onderzoekt"]
+        },
+        {
+          chapter: "B1",
+          chapterLabel: "Hoofdstuk B1",
+          question: "Waarom kregen mensen door de landbouw een vaste woonplaats?",
+          answer: "Omdat akkers en vee verzorging nodig hadden en er voedseloverschotten ontstonden (sedentaire leefwijze).",
+          keywords: ["akkers", "vee", "verzorging", "oogst", "voedsel", "blijven"]
+        },
+        {
+          chapter: "B1",
+          chapterLabel: "Hoofdstuk B1",
+          question: "Wat is het verschil tussen natuur en cultuur?",
+          answer: "Natuur is door de natuur zelf gevormd; cultuur is alles wat mensen zelf hebben gemaakt en bedacht.",
+          keywords: ["vanzelf", "mensen", "gemaakt", "bedacht", "bemoeien"]
+        },
+
+        // Hoofdstuk B2 (5)
+        {
+          chapter: "B2",
+          chapterLabel: "Hoofdstuk B2",
+          question: "Hoe heette de officiële buitengrens van het Romeinse Rijk?",
+          answer: "De limes.",
+          keywords: ["limes"]
+        },
+        {
+          chapter: "B2",
+          chapterLabel: "Hoofdstuk B2",
+          question: "Wat deden gladiatoren in het amfitheater?",
+          answer: "Zij vochten tegen elkaar (of tegen dieren) voor het vermaak van het Romeinse volk.",
+          keywords: ["vechten", "vochten", "zwaardvechter", "dieren", "vermaak", "publiek"]
+        },
+        {
+          chapter: "B2",
+          chapterLabel: "Hoofdstuk B2",
+          question: "Wat wordt er bedoeld met de politiek van 'brood en spelen'?",
+          answer: "Gratis graan en vermaak uitdelen om het Romeinse volk tevreden te houden en opstanden te voorkomen.",
+          keywords: ["eten", "voedsel", "graan", "vermaak", "shows", "rustig", "tevreden", "opstand"]
+        },
+        {
+          chapter: "B2",
+          chapterLabel: "Hoofdstuk B2",
+          question: "Wat is een aquaduct?",
+          answer: "Een grote watergoot op hoge bogen om water over lange afstanden naar de stad te vervoeren.",
+          keywords: ["waterleiding", "water", "stad", "bogen", "bruggen"]
+        },
+        {
+          chapter: "B2",
+          chapterLabel: "Hoofdstuk B2",
+          question: "Wie waren 'barbaren' volgens de Romeinen?",
+          answer: "Alle volkeren die niet bij de Griekse of Romeinse beschaving hoorden.",
+          keywords: ["niet-romeinen", "volkeren", "buiten", "onbeschaafd", "wild"]
+        },
+
+        // Hoofdstuk B3 (5)
+        {
+          chapter: "B3",
+          chapterLabel: "Hoofdstuk B3",
+          question: "Wat is het hofstelsel?",
+          answer: "Een economisch systeem waarin horige boeren werken op het domein van een heer en in ruil bescherming krijgen.",
+          keywords: ["domein", "horigen", "horige", "heer", "bescherming", "hof"]
+        },
+        {
+          chapter: "B3",
+          chapterLabel: "Hoofdstuk B3",
+          question: "Wat betekent 'autarkie'?",
+          answer: "Een zelfvoorzienende samenleving waarin alles binnen het eigen domein wordt gemaakt en er geen handel van buiten nodig is.",
+          keywords: ["zelfvoorzienend", "zelf", "voorzien", "zonder", "handel"]
+        },
+        {
+          chapter: "B3",
+          chapterLabel: "Hoofdstuk B3",
+          question: "Uit welke drie standen bestond de middeleeuwse maatschappij?",
+          answer: "Geestelijkheid, adel en boeren/burgers.",
+          keywords: ["geestelijkheid", "adel", "boeren", "burgers"]
+        },
+        {
+          chapter: "B3",
+          chapterLabel: "Hoofdstuk B3",
+          question: "Wat is het drieslagstelsel?",
+          answer: "Een landbouwmethode waarbij land in drie delen wordt verdeeld: wintergraan, zomergraan en braak.",
+          keywords: ["drie", "wintergraan", "zomergraan", "braak", "wisseling"]
+        },
+        {
+          chapter: "B3",
+          chapterLabel: "Hoofdstuk B3",
+          question: "Wat is een herendienst?",
+          answer: "Onbetaald werk dat horige boeren moesten verrichten voor de kasteelheer.",
+          keywords: ["werk", "taak", "horige", "heer", "domein", "onbetaald"]
+        },
+
+        // Hoofdstuk B4 (5)
+        {
+          chapter: "B4",
+          chapterLabel: "Hoofdstuk B4",
+          question: "Wat is een gilde?",
+          answer: "Een vereniging van ambachtslieden van hetzelfde vak in een stad die de regels, prijzen en kwaliteit bewaken.",
+          keywords: ["vereniging", "ambachtslieden", "hetzelfde", "beroep", "vak"]
+        },
+        {
+          chapter: "B4",
+          chapterLabel: "Hoofdstuk B4",
+          question: "Wat moest een gezel maken om volwaardig meester in een gilde te worden?",
+          answer: "Een meesterstuk.",
+          keywords: ["meesterstuk"]
+        },
+        {
+          chapter: "B4",
+          chapterLabel: "Hoofdstuk B4",
+          question: "Waarom trokken mensen in de middeleeuwen naar opkomende steden?",
+          answer: "Voor vrijheid, handel en ambachten (stadslucht maakt vrij).",
+          keywords: ["vrijheid", "vrij", "handel", "werk", "ambacht", "bescherming"]
+        },
+        {
+          chapter: "B4",
+          chapterLabel: "Hoofdstuk B4",
+          question: "Wat is een jaarmarkt?",
+          answer: "Een grote, internationale markt die eens per jaar werd gehouden voor handel over lange afstanden.",
+          keywords: ["eens", "jaar", "grote", "grootschalige", "markt", "handel"]
+        },
+        {
+          chapter: "B4",
+          chapterLabel: "Hoofdstuk B4",
+          question: "Wat is de functie van een stadsmuur en een singel?",
+          answer: "Het verdedigen van de stad tegen vijanden.",
+          keywords: ["verdedigen", "verdediging", "beschermen", "bescherming", "vijanden"]
+        }
+      ];
+
+      const FINAL_EXAM_QUESTIONS = [
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welk soort bron is een middeleeuws zwaard dat bij een opgraving wordt gevonden?",
+          answer: "Een ongeschreven bron (materiële bron).",
+          keywords: ["ongeschreven", "materiele"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "In welk tijdvak ontstaat het christendom en beleeft het Romeinse Rijk zijn bloei?",
+          answer: "De Oudheid.",
+          keywords: ["oudheid", "grieken", "romeinen"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat was het hoofddoel van de stenen muren en grachten rond middeleeuwse steden?",
+          answer: "Bescherming en verdediging tegen vijanden.",
+          keywords: ["bescherming", "verdediging", "verdedigen", "vijanden"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Hoe noem je een vrije boer in de vroege middeleeuwen die eigenaar is van zijn eigen grond?",
+          answer: "Een eigenerfde.",
+          keywords: ["eigenerfde"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welke historische verandering markeert de overgang van de Prehistorie naar de Oudheid?",
+          answer: "De uitvinding van het schrift.",
+          keywords: ["schrift", "schrijven", "geschreven"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat was de voornaamste taak van een monnik in een klooster?",
+          answer: "Bidden, leven voor God en vaak het bewaren/kopiëren van boeken en kennis.",
+          keywords: ["bidden", "god", "godsdienst", "boeken", "kopieren", "klooster"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat gebeurde er met de handel nadat het Romeinse Rijk instortte (in de vroege middeleeuwen)?",
+          answer: "De handel nam enorm af en gebieden werden zelfvoorzienend (autarkisch).",
+          keywords: ["af", "verdween", "minder", "zelfvoorzienend", "autarkie", "autarkisch"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat is het verschil tussen de oude steentijd en de nieuwe steentijd?",
+          answer: "In de oude steentijd waren mensen jagers-verzamelaars; in de nieuwe steentijd gingen ze aan landbouw doen en vast wonen.",
+          keywords: ["jagers", "verzamelaars", "landbouw", "vast", "wonen"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat werd er bedoeld met de 'limes' van de Romeinen?",
+          answer: "De zwaarbewaakte grens van het Romeinse Rijk.",
+          keywords: ["grens", "verdedigingslinie", "romeinse", "rijk"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wie stonden er aan de onderkant van de sociale ladder in het Romeinse Rijk en hadden geen enkele rechten?",
+          answer: "Slaven.",
+          keywords: ["slaven", "slaaf"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welke rangen doorliep je als je een ambacht wilde leren binnen een gilde?",
+          answer: "Leerling → Gezel → Meester.",
+          keywords: ["leerling", "gezel", "meester"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat is de betekenis van het begrip 'reconstructie' in de geschiedenis?",
+          answer: "Een nagespeelde of nagebouwde tekening/model van hoe iets er vroeger uitzag.",
+          keywords: ["namaken", "nagebouwd", "vroeger", "geweest"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welk landbouwvoordeel leverde het drieslagstelsel op vergeleken met oudere methoden?",
+          answer: "De grond raakte minder snel uitgeput doordat er telkens een stuk braak lag en er werd meer geproduceerd.",
+          keywords: ["uitgeput", "vruchtbaar", "braak", "meer", "opbrengst", "voedsel"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat was een 'forum' in een Romeinse stad?",
+          answer: "Het centrale markt- en bestuursplein.",
+          keywords: ["centraal", "plein", "markt", "bestuur"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat houdt de standenmaatschappij in de middeleeuwen in?",
+          answer: "Dat de bevolking is opgedeeld in drie vaste groepen waarin je bent geboren.",
+          keywords: ["drie", "groepen", "standen", "geboorte", "voorrechten", "ongelijkheid"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Hoe noemen we de periode van 1500 tot 1800 in de geschiedenis?",
+          answer: "De Vroegmoderne Tijd.",
+          keywords: ["vroegmoderne"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat deed een rentmeester op een middeleeuws domein?",
+          answer: "Die beheerde het domein en regelde de dagelijkse zaken namens de heer.",
+          keywords: ["beheerde", "beheert", "domein", "heer", "namens"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Waarom gaf een Romeinse keizer geld uit aan wagenrennen in het circus?",
+          answer: "Om het volk te vermaken en politieke onrust te voorkomen.",
+          keywords: ["vermaken", "vermaak", "rustig", "tevreden", "onrust", "opstand", "brood"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat betekent de uitdrukking 'stadslucht maakt vrij'?",
+          answer: "Dat een onvrij iemand die een jaar en een dag in een stad woonde, een vrije burger werd.",
+          keywords: ["horige", "onvrij", "jaar", "dag", "vrij", "burger"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welke ontdekking rond 10.000 v.C. maakte het mogelijk dat dorpen en steden konden groeien?",
+          answer: "De landbouw (akkerbouw en veeteelt).",
+          keywords: ["landbouw", "akkerbouw", "veeteelt"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat is een inscriptie?",
+          answer: "Een tekst die in steen of hard metaal is gekrast/gegraveerd.",
+          keywords: ["steen", "gebeiteld", "gegraveerd", "tekst", "opschrift"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat kenmerkt een 'esdorp' uit de vroege middeleeuwen?",
+          answer: "Een dorp met akkers (essen) op de hogere zandgronden.",
+          keywords: ["akkers", "essen", "woeste", "grond", "dorp"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Welke functie had een 'bankier' in een middeleeuwse handelsstad?",
+          answer: "Geld bewaren, munten wisselen en leningen verstrekken.",
+          keywords: ["geld", "munten", "wisselen", "leningen", "geldhandel"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat wordt er bedoeld met 'bevolkingsgroei'?",
+          answer: "Het toenemen van het aantal mensen in een bepaald gebied.",
+          keywords: ["toename", "toenemen", "meer", "mensen", "aantal"]
+        },
+        {
+          chapter: "EIND",
+          chapterLabel: "Toets alle hoofdstukken",
+          question: "Wat is het kenmerkende verschil tussen een periode en een tijdvak in de geschiedenis?",
+          answer: "Een tijdvak is een specifiek tijdperk met kenmerkende eigenschappen, terwijl een periode een algemene tijdsduur kan zijn.",
+          keywords: ["tien", "tijdvakken", "vijf", "perioden", "indeling", "tijdsduur"]
+        }
+      ];
+
+      /**
+       * =========================================================================
+       * 4. PODCAST AFLEVERINGEN (6 AFLEVERINGEN)
+       * =========================================================================
+       */
+      const PODCAST_EPISODES = [
+        { num: 1, chapter: "Hoofdstuk A", title: "Hoofdstuk A", file: "aflevering1.mp3", desc: "Verhalen over mensen van vroeger en nu & Reizen door de tijd" },
+        { num: 2, chapter: "Hoofdstuk B1", title: "Hoofdstuk B1", file: "aflevering2.mp3", desc: "Jagers & Boeren" },
+        { num: 3, chapter: "Hoofdstuk B2", title: "Hoofdstuk B2", file: "aflevering3.mp3", desc: "Grieken & Romeinen" },
+        { num: 4, chapter: "Hoofdstuk B3", title: "B3", file: "aflevering4.mp3", desc: "Monniken & Ridders" },
+        { num: 5, chapter: "Hoofdstuk B4", title: "B4", file: "aflevering5.mp3", desc: "Steden & Staten" },
+        { num: 6, chapter: "Samenvatting", title: "Alle hoofdstukken samengevat", file: "aflevering6.mp3", desc: "Complete samenvatting van A1 t/m B4" }
+      ];
+
+      /**
+       * =========================================================================
+       * 5. HULPFUNCTIES VOOR NAKIJKEN & SORTEREN
+       * =========================================================================
+       */
+      function getChapterTitle(chapterId) {
+        const found = CHAPTERS.find(function (c) { return c.id === chapterId; });
+        return found ? found.title : chapterId;
+      }
+
+      function shuffleArray(list) {
+        const copy = list.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function normalizeText(value) {
+        return String(value || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/['".,;:!?()\-/→]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function getSignificantWords(text) {
+        const stopWords = new Set([
+          "de", "het", "een", "en", "of", "van", "in", "op", "te", "met", "voor", "door",
+          "aan", "bij", "uit", "over", "tot", "als", "dat", "die", "dit", "wat", "wie",
+          "waar", "hoe", "om", "naar", "er", "je", "ze", "zij", "hij", "men", "zijn", "was",
+          "waren", "wordt", "werden", "heeft", "hebben", "had", "kan", "kunnen", "moet",
+          "moeten", "zoals", "enzovoort", "bijvoorbeeld", "dus", "maar", "ook", "wel", "niet",
+          "geen", "veel", "meer", "ander", "andere", "anderen", "iemand", "iets", "dingen",
+          "alles", "maken", "gemaakt", "hoort", "gaat", "betekent", "bedoeld", "worden"
+        ]);
+        return normalizeText(text)
+          .split(" ")
+          .filter(function (w) { return w.length >= 3 && !stopWords.has(w); });
+      }
+
+      function gradeAnswer(userInput, item) {
+        const userNorm = normalizeText(userInput);
+        if (!userNorm) {
+          return { status: "red", points: 0 };
+        }
+
+        const candidates = [item.expected];
+        if (Array.isArray(item.aliases)) {
+          item.aliases.forEach(function (a) { candidates.push(a); });
+        }
+        if (item.expected.includes("/")) {
+          item.expected.split("/").forEach(function (p) { candidates.push(p.trim()); });
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const candNorm = normalizeText(candidates[i]);
+          if (!candNorm) continue;
+          if (userNorm === candNorm) {
+            return { status: "green", points: 1 };
+          }
+          if (candNorm.length <= 26 && (userNorm.includes(candNorm) || (userNorm.length >= 4 && candNorm.includes(userNorm)))) {
+            return { status: "green", points: 1 };
+          }
+        }
+
+        const userWords = getSignificantWords(userInput);
+
+        // Als de oefenvraag expliciete kernwoorden heeft, controleer daarop
+        if (Array.isArray(item.keywords) && item.keywords.length > 0) {
+          const normKeywords = item.keywords.map(normalizeText);
+          let kwHits = 0;
+          normKeywords.forEach(function (kw) {
+            if (userNorm.includes(kw)) {
+              kwHits++;
+            } else if (kw.length >= 5 && userWords.some(function (uw) { return uw.startsWith(kw.slice(0, 5)) || kw.startsWith(uw.slice(0, 5)); })) {
+              kwHits++;
+            }
+          });
+
+          if (normKeywords.length === 1 && kwHits >= 1) {
+            return { status: "green", points: 1 };
+          }
+          if (kwHits >= 2 || (normKeywords.length <= 3 && kwHits >= 1 && userNorm.length >= 6)) {
+            return { status: "green", points: 1 };
+          }
+          if (kwHits >= 1) {
+            return { status: "yellow", points: 0.5 };
+          }
+        }
+
+        // Vergelijking op betekenisvolle kernwoorden (voor begrippen en open antwoorden)
+        const expectedWords = getSignificantWords(item.expected);
+        if (expectedWords.length === 0) {
+          return { status: "red", points: 0 };
+        }
+
+        let matchedCount = 0;
+        expectedWords.forEach(function (ew) {
+          const hasMatch = userWords.some(function (uw) {
+            return (
+              uw === ew ||
+              (uw.length >= 5 && ew.startsWith(uw.slice(0, 5))) ||
+              (ew.length >= 5 && uw.startsWith(ew.slice(0, 5)))
+            );
+          });
+          if (hasMatch) matchedCount++;
+        });
+
+        const ratio = matchedCount / expectedWords.length;
+        if (ratio >= 0.6 || (expectedWords.length <= 2 && matchedCount >= 1 && userNorm.length >= 4)) {
+          return { status: "green", points: 1 };
+        }
+        if (ratio >= 0.25 || matchedCount >= 1) {
+          return { status: "yellow", points: 0.5 };
+        }
+        return { status: "red", points: 0 };
+      }
+
+      /**
+       * =========================================================================
+       * 6. VAK-DROPDOWN RECHTSBOVEN
+       * =========================================================================
+       */
+      const subjectMenuWrap = document.getElementById("subjectMenuWrap");
+      const subjectMenuBtn = document.getElementById("subjectMenuBtn");
+      const subjectDropdown = document.getElementById("subjectDropdown");
+
+      function closeSubjectDropdown() {
+        subjectDropdown.classList.add("hidden");
+        subjectMenuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      subjectMenuBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const willOpen = subjectDropdown.classList.contains("hidden");
+        subjectDropdown.classList.toggle("hidden", !willOpen);
+        subjectMenuBtn.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!subjectMenuWrap.contains(e.target)) {
+          closeSubjectDropdown();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeSubjectDropdown();
+        }
+      });
+
+      /**
+       * =========================================================================
+       * 7. TABBLAD-NAVIGATIE (4 TABS)
+       * =========================================================================
+       */
+      const modeTabs = document.getElementById("modeTabs");
+      const views = {
+        oefentoets: document.getElementById("view-oefentoets"),
+        flashcards: document.getElementById("view-flashcards"),
+        begrippenlijst: document.getElementById("view-begrippenlijst"),
+        podcast: document.getElementById("view-podcast")
+      };
+      let currentTab = "oefentoets";
+
+      modeTabs.addEventListener("click", function (e) {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        currentTab = btn.dataset.mode;
+
+        modeTabs.querySelectorAll(".tab-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        Object.keys(views).forEach(function (key) {
+          views[key].classList.toggle("hidden", key !== currentTab);
+        });
+      });
+
+      /**
+       * =========================================================================
+       * 8. OEFENTOETS MODULE (HERSTELDE OORSPRONKELIJKE OPZET)
+       * =========================================================================
+       */
+      const quiz = {
+        part: "questions",        // "questions" | "terms" | "both" | "final"
+        chapter: "ALL",
+        direction: "term-to-def", // "term-to-def" | "def-to-term" | "both"
+        items: [],
+        index: 0,
+        green: 0,
+        yellow: 0,
+        red: 0,
+        checked: false,
+        history: [],
+        reviewFilter: "all"
+      };
+
+      const quizChapterRow = document.getElementById("quiz-chapter-row");
+      const quizChapterChips = document.getElementById("quiz-chapter-chips");
+      const quizDirectionRow = document.getElementById("quiz-direction-row");
+      const quizCounterEl = document.getElementById("quiz-counter");
+      const quizPillGreen = document.getElementById("quiz-pill-green");
+      const quizPillYellow = document.getElementById("quiz-pill-yellow");
+      const quizPillRed = document.getElementById("quiz-pill-red");
+      const quizProgressFill = document.getElementById("quiz-progress-fill");
+      const quizBadgesEl = document.getElementById("quiz-badges");
+      const quizPromptLabel = document.getElementById("quiz-prompt-label");
+      const quizPromptTerm = document.getElementById("quiz-prompt-term");
+      const quizAnswerInput = document.getElementById("quiz-answer-input");
+      const quizFeedbackBox = document.getElementById("quiz-feedback-box");
+      const quizSubmitBtn = document.getElementById("quiz-submit-btn");
+      const quizSkipBtn = document.getElementById("quiz-skip-btn");
+      const quizProgressCard = document.getElementById("quiz-progress-card");
+      const quizQuestionCard = document.getElementById("quiz-question-card");
+      const quizSummaryCard = document.getElementById("quiz-summary-card");
+
+      function renderQuizChapterChips() {
+        quizChapterChips.innerHTML = "";
+
+        if (quiz.part === "final") {
+          quizChapterRow.classList.add("hidden");
+          quizDirectionRow.classList.add("hidden");
+          return;
+        }
+
+        quizChapterRow.classList.remove("hidden");
+
+        if (quiz.part === "questions") {
+          quizDirectionRow.classList.add("hidden");
+          const options = [
+            { id: "ALL", label: "Alles (25)" },
+            { id: "A", label: "Hoofdstuk A (5)" },
+            { id: "B1", label: "Hoofdstuk B1 (5)" },
+            { id: "B2", label: "Hoofdstuk B2 (5)" },
+            { id: "B3", label: "Hoofdstuk B3 (5)" },
+            { id: "B4", label: "Hoofdstuk B4 (5)" }
+          ];
+          if (!options.some(function (o) { return o.id === quiz.chapter; })) {
+            quiz.chapter = "ALL";
+          }
+          options.forEach(function (opt) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip" + (quiz.chapter === opt.id ? " active" : "");
+            btn.textContent = opt.label;
+            btn.addEventListener("click", function () {
+              quiz.chapter = opt.id;
+              renderQuizChapterChips();
+              initQuiz();
+            });
+            quizChapterChips.appendChild(btn);
+          });
+          return;
+        }
+
+        if (quiz.part === "terms") {
+          quizDirectionRow.classList.remove("hidden");
+          const validIds = ["ALL"].concat(CHAPTERS.map(function (c) { return c.id; }));
+          if (!validIds.includes(quiz.chapter)) {
+            quiz.chapter = "ALL";
+          }
+
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "chip" + (quiz.chapter === "ALL" ? " active" : "");
+          allBtn.textContent = "Alles (" + TERMS_DATA.length + ")";
+          allBtn.addEventListener("click", function () {
+            quiz.chapter = "ALL";
+            renderQuizChapterChips();
+            initQuiz();
+          });
+          quizChapterChips.appendChild(allBtn);
+
+          CHAPTERS.forEach(function (ch) {
+            const cnt = TERMS_DATA.filter(function (t) { return t.chapter === ch.id; }).length;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip" + (quiz.chapter === ch.id ? " active" : "");
+            btn.textContent = ch.id + " (" + cnt + ")";
+            btn.addEventListener("click", function () {
+              quiz.chapter = ch.id;
+              renderQuizChapterChips();
+              initQuiz();
+            });
+            quizChapterChips.appendChild(btn);
+          });
+          return;
+        }
+
+        // quiz.part === "both" (Begrippen & Vragen)
+        quizDirectionRow.classList.remove("hidden");
+        const countA = TERMS_DATA.filter(function (t) { return t.chapter === "A1" || t.chapter === "A2"; }).length + 5;
+        const countB1 = TERMS_DATA.filter(function (t) { return t.chapter === "B1"; }).length + 5;
+        const countB2 = TERMS_DATA.filter(function (t) { return t.chapter === "B2"; }).length + 5;
+        const countB3 = TERMS_DATA.filter(function (t) { return t.chapter === "B3"; }).length + 5;
+        const countB4 = TERMS_DATA.filter(function (t) { return t.chapter === "B4"; }).length + 5;
+
+        const bothOptions = [
+          { id: "ALL", label: "Alles (" + (TERMS_DATA.length + CHAPTER_QUESTIONS.length) + ")" },
+          { id: "A", label: "Hoofdstuk A (" + countA + ")" },
+          { id: "B1", label: "Hoofdstuk B1 (" + countB1 + ")" },
+          { id: "B2", label: "Hoofdstuk B2 (" + countB2 + ")" },
+          { id: "B3", label: "Hoofdstuk B3 (" + countB3 + ")" },
+          { id: "B4", label: "Hoofdstuk B4 (" + countB4 + ")" }
+        ];
+        if (!bothOptions.some(function (o) { return o.id === quiz.chapter; })) {
+          quiz.chapter = "ALL";
+        }
+        bothOptions.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (quiz.chapter === opt.id ? " active" : "");
+          btn.textContent = opt.label;
+          btn.addEventListener("click", function () {
+            quiz.chapter = opt.id;
+            renderQuizChapterChips();
+            initQuiz();
+          });
+          quizChapterChips.appendChild(btn);
+        });
+      }
+
+      function createQuizDeck() {
+        const list = [];
+
+        function convertTerm(t) {
+          const dir = quiz.direction === "both"
+            ? (Math.random() < 0.5 ? "term-to-def" : "def-to-term")
+            : quiz.direction;
+
+          if (dir === "term-to-def") {
+            return {
+              kind: "Begrip",
+              chapterLabel: getChapterTitle(t.chapter),
+              dirLabel: "Begrip → Betekenis",
+              instruction: "Geef de betekenis van dit begrip:",
+              prompt: t.term,
+              expected: t.def,
+              aliases: null,
+              keywords: null
+            };
+          }
+          return {
+            kind: "Begrip",
+            chapterLabel: getChapterTitle(t.chapter),
+            dirLabel: "Betekenis → Begrip",
+            instruction: "Welk begrip hoort bij deze betekenis?",
+            prompt: t.def,
+            expected: t.term,
+            aliases: t.aliases || null,
+            keywords: null
+          };
+        }
+
+        function convertQuestion(q) {
+          return {
+            kind: "Oefenvraag",
+            chapterLabel: q.chapterLabel,
+            dirLabel: "Open vraag",
+            instruction: "Beantwoord de vraag:",
+            prompt: q.question,
+            expected: q.answer,
+            aliases: null,
+            keywords: q.keywords || null
+          };
+        }
+
+        if (quiz.part === "final") {
+          FINAL_EXAM_QUESTIONS.forEach(function (q) { list.push(convertQuestion(q)); });
+        } else if (quiz.part === "questions") {
+          const subset = quiz.chapter === "ALL"
+            ? CHAPTER_QUESTIONS
+            : CHAPTER_QUESTIONS.filter(function (q) { return q.chapter === quiz.chapter; });
+          subset.forEach(function (q) { list.push(convertQuestion(q)); });
+        } else if (quiz.part === "terms") {
+          const subset = quiz.chapter === "ALL"
+            ? TERMS_DATA
+            : TERMS_DATA.filter(function (t) { return t.chapter === quiz.chapter; });
+          subset.forEach(function (t) { list.push(convertTerm(t)); });
+        } else {
+          const subsetTerms = quiz.chapter === "ALL"
+            ? TERMS_DATA
+            : quiz.chapter === "A"
+              ? TERMS_DATA.filter(function (t) { return t.chapter === "A1" || t.chapter === "A2"; })
+              : TERMS_DATA.filter(function (t) { return t.chapter === quiz.chapter; });
+          const subsetQuestions = quiz.chapter === "ALL"
+            ? CHAPTER_QUESTIONS
+            : CHAPTER_QUESTIONS.filter(function (q) { return q.chapter === quiz.chapter; });
+
+          subsetTerms.forEach(function (t) { list.push(convertTerm(t)); });
+          subsetQuestions.forEach(function (q) { list.push(convertQuestion(q)); });
+        }
+
+        return shuffleArray(list);
+      }
+
+      function initQuiz(customItems) {
+        quiz.items = customItems || createQuizDeck();
+        quiz.index = 0;
+        quiz.green = 0;
+        quiz.yellow = 0;
+        quiz.red = 0;
+        quiz.checked = false;
+        quiz.history = [];
+        quiz.reviewFilter = "all";
+
+        quizSummaryCard.classList.add("hidden");
+        quizProgressCard.classList.remove("hidden");
+        quizQuestionCard.classList.remove("hidden");
+        renderQuizQuestion();
+      }
+
+      function updateQuizProgress() {
+        const total = quiz.items.length;
+        const current = Math.min(quiz.index + 1, total);
+        quizCounterEl.textContent = "Vraag " + current + " van " + total;
+        quizPillGreen.textContent = "Goed: " + quiz.green;
+        quizPillYellow.textContent = "Bijna: " + quiz.yellow;
+        quizPillRed.textContent = "Fout: " + quiz.red;
+
+        const done = quiz.checked ? quiz.index + 1 : quiz.index;
+        quizProgressFill.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + "%";
+      }
+
+      function renderQuizQuestion() {
+        if (quiz.index >= quiz.items.length) {
+          renderQuizSummary();
+          return;
+        }
+
+        const item = quiz.items[quiz.index];
+        quiz.checked = false;
+        updateQuizProgress();
+
+        quizBadgesEl.innerHTML =
+          '<span class="badge badge-chapter">' + item.chapterLabel + "</span>" +
+          '<span class="badge badge-neutral">' + item.kind + "</span>" +
+          '<span class="badge badge-neutral">' + item.dirLabel + "</span>";
+        quizPromptLabel.textContent = item.instruction;
+        quizPromptTerm.textContent = item.prompt;
+
+        quizAnswerInput.value = "";
+        quizAnswerInput.disabled = false;
+        quizAnswerInput.className = "answer-input";
+
+        quizFeedbackBox.className = "feedback-box hidden";
+        quizFeedbackBox.innerHTML = "";
+
+        quizSubmitBtn.textContent = "Nakijken";
+        quizSkipBtn.classList.remove("hidden");
+        quizAnswerInput.focus();
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function attachOverrideHandler(entry, isFromYellow) {
+        const btn = document.getElementById("override-green-btn");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          if (entry.status !== "green") {
+            if (isFromYellow) {
+              quiz.yellow--;
+            } else {
+              quiz.red--;
+            }
+            entry.status = "green";
+            quiz.green++;
+            quizAnswerInput.className = "answer-input state-green";
+            quizFeedbackBox.className = "feedback-box fb-green";
+            quizFeedbackBox.innerHTML =
+              '<div class="feedback-title">Toch helemaal goed gerekend! (+1 punt)</div>' +
+              '<div class="feedback-body">' +
+              "<p><strong>Jouw antwoord:</strong> " + escapeHtml(entry.userAnswer) + "</p>" +
+              "<p><strong>Boekantwoord:</strong> " + escapeHtml(entry.item.expected) + "</p>" +
+              "</div>";
+            updateQuizProgress();
+          }
+        });
+      }
+
+      function checkCurrentQuizQuestion(isSkipped) {
+        const item = quiz.items[quiz.index];
+        if (!item) return;
+
+        if (quiz.checked) {
+          quiz.index++;
+          renderQuizQuestion();
+          return;
+        }
+
+        const userVal = isSkipped ? "" : quizAnswerInput.value.trim();
+        const result = isSkipped ? { status: "red", points: 0 } : gradeAnswer(userVal, item);
+
+        quiz.checked = true;
+        quizAnswerInput.disabled = true;
+        quizSkipBtn.classList.add("hidden");
+        quizSubmitBtn.textContent = quiz.index + 1 < quiz.items.length ? "Volgende vraag" : "Bekijk eindrapport";
+
+        const displayUserAnswer = userVal || "(Weet ik niet / overgeslagen)";
+        const entry = {
+          item: item,
+          userAnswer: displayUserAnswer,
+          status: result.status
+        };
+        quiz.history.push(entry);
+
+        if (result.status === "green") {
+          quiz.green++;
+          quizAnswerInput.classList.add("state-green");
+          quizFeedbackBox.className = "feedback-box fb-green";
+          quizFeedbackBox.innerHTML =
+            '<div class="feedback-title">Goed! (+1 punt)</div>' +
+            '<div class="feedback-body">' +
+            "<p><strong>Jouw antwoord:</strong> " + escapeHtml(displayUserAnswer) + "</p>" +
+            "<p><strong>Boekantwoord:</strong> " + escapeHtml(item.expected) + "</p>" +
+            "</div>";
+        } else if (result.status === "yellow") {
+          quiz.yellow++;
+          quizAnswerInput.classList.add("state-yellow");
+          quizFeedbackBox.className = "feedback-box fb-yellow";
+          quizFeedbackBox.innerHTML =
+            '<div class="feedback-title">Bijna goed (+0,5 punt)</div>' +
+            '<div class="feedback-body">' +
+            "<p><strong>Jouw antwoord:</strong> " + escapeHtml(displayUserAnswer) + "</p>" +
+            "<p><strong>Boekantwoord:</strong> " + escapeHtml(item.expected) + "</p>" +
+            '<div style="margin-top:10px;">' +
+            '<button type="button" class="btn btn-green" id="override-green-btn" style="padding:6px 12px; font-size:0.8rem;">Toch helemaal goed rekenen</button>' +
+            "</div></div>";
+          attachOverrideHandler(entry, true);
+        } else {
+          quiz.red++;
+          quizAnswerInput.classList.add("state-red");
+          quizFeedbackBox.className = "feedback-box fb-red";
+          quizFeedbackBox.innerHTML =
+            '<div class="feedback-title">Niet goed (0 punten)</div>' +
+            '<div class="feedback-body">' +
+            "<p><strong>Jouw antwoord:</strong> " + escapeHtml(displayUserAnswer) + "</p>" +
+            "<p><strong>Boekantwoord:</strong> " + escapeHtml(item.expected) + "</p>" +
+            '<div style="margin-top:10px;">' +
+            '<button type="button" class="btn btn-green" id="override-green-btn" style="padding:6px 12px; font-size:0.8rem;">Toch helemaal goed rekenen</button>' +
+            "</div></div>";
+          attachOverrideHandler(entry, false);
+        }
+
+        updateQuizProgress();
+      }
+
+      function renderQuizSummary() {
+        quizProgressCard.classList.add("hidden");
+        quizQuestionCard.classList.add("hidden");
+        quizSummaryCard.classList.remove("hidden");
+
+        const total = quiz.items.length;
+        const points = quiz.green + quiz.yellow * 0.5;
+        const grade = total > 0 ? 1 + (points / total) * 9 : 1;
+
+        document.getElementById("quiz-grade-value").textContent = grade.toFixed(1).replace(".", ",");
+        document.getElementById("quiz-summary-subtitle").textContent =
+          quiz.green + " goed · " + quiz.yellow + " bijna · " + quiz.red + " fout (van " + total + " vragen)";
+        document.getElementById("quiz-points-pill").textContent =
+          points.toString().replace(".", ",") + " / " + total + " punten";
+
+        const missedCount = quiz.history.filter(function (h) { return h.status !== "green"; }).length;
+        const retryBtn = document.getElementById("quiz-retry-missed-btn");
+        retryBtn.classList.toggle("hidden", missedCount === 0);
+        retryBtn.textContent = "Foute / bijna vragen herhalen (" + missedCount + ")";
+
+        renderQuizReviewList();
+      }
+
+      function renderQuizReviewList() {
+        const container = document.getElementById("quiz-review-list");
+        container.innerHTML = "";
+
+        const entries = quiz.reviewFilter === "missed"
+          ? quiz.history.filter(function (h) { return h.status !== "green"; })
+          : quiz.history;
+
+        entries.forEach(function (h, idx) {
+          const div = document.createElement("div");
+          div.className = "review-item status-" + h.status;
+          const label = h.status === "green" ? "Goed" : h.status === "yellow" ? "Bijna" : "Fout";
+          div.innerHTML =
+            '<div class="review-meta">' +
+            "<span>#" + (idx + 1) + " · " + escapeHtml(h.item.chapterLabel) + " (" + escapeHtml(h.item.kind) + ")</span>" +
+            "<strong>" + label + "</strong>" +
+            "</div>" +
+            '<div class="review-prompt">' + escapeHtml(h.item.prompt) + "</div>" +
+            "<div>Jouw antwoord: <em>" + escapeHtml(h.userAnswer) + "</em></div>" +
+            '<div class="review-correct">Boekantwoord: ' + escapeHtml(h.item.expected) + "</div>";
+          container.appendChild(div);
+        });
+      }
+
+      quizSubmitBtn.addEventListener("click", function () { checkCurrentQuizQuestion(false); });
+      quizSkipBtn.addEventListener("click", function () { checkCurrentQuizQuestion(true); });
+
+      quizAnswerInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkCurrentQuizQuestion(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (currentTab === "oefentoets" && quiz.checked && e.key === "Enter" && document.activeElement !== quizAnswerInput) {
+          e.preventDefault();
+          checkCurrentQuizQuestion(false);
+        }
+      });
+
+      document.getElementById("quiz-part-chips").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        quiz.part = btn.dataset.part;
+        document.querySelectorAll("#quiz-part-chips .chip").forEach(function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        renderQuizChapterChips();
+        initQuiz();
+      });
+
+      document.getElementById("quiz-dir-chips").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        quiz.direction = btn.dataset.dir;
+        document.querySelectorAll("#quiz-dir-chips .chip").forEach(function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        initQuiz();
+      });
+
+      document.getElementById("quiz-retry-missed-btn").addEventListener("click", function () {
+        const missed = quiz.history.filter(function (h) { return h.status !== "green"; }).map(function (h) { return h.item; });
+        if (missed.length > 0) {
+          initQuiz(shuffleArray(missed));
+        }
+      });
+
+      document.getElementById("quiz-restart-btn").addEventListener("click", function () { initQuiz(); });
+
+      document.getElementById("quiz-review-filter").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        quiz.reviewFilter = btn.dataset.rfilter;
+        document.querySelectorAll("#quiz-review-filter .chip").forEach(function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        renderQuizReviewList();
+      });
+
+      /**
+       * =========================================================================
+       * 9. FLASHCARDS MODULE
+       * =========================================================================
+       */
+      const fc = {
+        chapter: "ALL",
+        direction: "term-to-def",
+        deck: [],
+        index: 0,
+        flipped: false,
+        green: 0,
+        yellow: 0,
+        red: 0,
+        grades: []
+      };
+
+      const fcChapterChips = document.getElementById("fc-chapter-chips");
+      const fcCounterEl = document.getElementById("fc-counter");
+      const fcPillGreen = document.getElementById("fc-pill-green");
+      const fcPillYellow = document.getElementById("fc-pill-yellow");
+      const fcPillRed = document.getElementById("fc-pill-red");
+      const fcProgressFill = document.getElementById("fc-progress-fill");
+      const fcCardInner = document.getElementById("fc-card-inner");
+      const fcFrontChapter = document.getElementById("fc-front-chapter");
+      const fcBackChapter = document.getElementById("fc-back-chapter");
+      const fcFrontSide = document.getElementById("fc-front-side");
+      const fcBackSide = document.getElementById("fc-back-side");
+      const fcFrontSub = document.getElementById("fc-front-sub");
+      const fcBackSub = document.getElementById("fc-back-sub");
+      const fcFrontText = document.getElementById("fc-front-text");
+      const fcBackText = document.getElementById("fc-back-text");
+      const fcStageWrap = document.getElementById("fc-stage-wrap");
+      const fcProgressCard = document.getElementById("fc-progress-card");
+      const fcSummaryCard = document.getElementById("fc-summary-card");
+
+      function renderFcChapterChips() {
+        fcChapterChips.innerHTML = "";
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "chip" + (fc.chapter === "ALL" ? " active" : "");
+        allBtn.textContent = "Alles (" + TERMS_DATA.length + ")";
+        allBtn.addEventListener("click", function () {
+          fc.chapter = "ALL";
+          renderFcChapterChips();
+          initFlashcards();
+        });
+        fcChapterChips.appendChild(allBtn);
+
+        CHAPTERS.forEach(function (ch) {
+          const cnt = TERMS_DATA.filter(function (t) { return t.chapter === ch.id; }).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (fc.chapter === ch.id ? " active" : "");
+          btn.textContent = ch.title + " (" + cnt + ")";
+          btn.addEventListener("click", function () {
+            fc.chapter = ch.id;
+            renderFcChapterChips();
+            initFlashcards();
+          });
+          fcChapterChips.appendChild(btn);
+        });
+      }
+
+      function recalcFcTallies() {
+        fc.green = fc.grades.filter(function (g) { return g === "green"; }).length;
+        fc.yellow = fc.grades.filter(function (g) { return g === "yellow"; }).length;
+        fc.red = fc.grades.filter(function (g) { return g === "red"; }).length;
+
+        fcPillGreen.textContent = "Goed: " + fc.green;
+        fcPillYellow.textContent = "Bijna: " + fc.yellow;
+        fcPillRed.textContent = "Fout: " + fc.red;
+      }
+
+      function initFlashcards(customDeck) {
+        const source = customDeck || (
+          fc.chapter === "ALL"
+            ? TERMS_DATA
+            : TERMS_DATA.filter(function (t) { return t.chapter === fc.chapter; })
+        );
+        fc.deck = source.slice();
+        fc.index = 0;
+        fc.flipped = false;
+        fc.grades = new Array(fc.deck.length).fill(null);
+
+        recalcFcTallies();
+        fcSummaryCard.classList.add("hidden");
+        fcProgressCard.classList.remove("hidden");
+        fcStageWrap.classList.remove("hidden");
+        renderFlashcard(true);
+      }
+
+      function renderFlashcard(instantReset) {
+        const total = fc.deck.length;
+        recalcFcTallies();
+
+        if (fc.index >= total) {
+          fcProgressFill.style.width = "100%";
+          fcStageWrap.classList.add("hidden");
+          fcProgressCard.classList.add("hidden");
+          fcSummaryCard.classList.remove("hidden");
+
+          document.getElementById("fc-summary-subtitle").textContent =
+            fc.green + " goed · " + fc.yellow + " bijna · " + fc.red + " fout (van " + total + " kaarten)";
+
+          const missedCount = fc.grades.filter(function (g) { return g === "red" || g === "yellow"; }).length;
+          const retryBtn = document.getElementById("fc-retry-missed-btn");
+          retryBtn.classList.toggle("hidden", missedCount === 0);
+          retryBtn.textContent = "Fout & Bijna opnieuw oefenen (" + missedCount + ")";
+          return;
+        }
+
+        const card = fc.deck[fc.index];
+        fc.flipped = false;
+
+        if (instantReset) {
+          fcCardInner.classList.add("no-transition");
+          fcCardInner.classList.remove("is-flipped");
+          void fcCardInner.offsetWidth;
+          fcCardInner.classList.remove("no-transition");
+        } else {
+          fcCardInner.classList.remove("is-flipped");
+        }
+
+        fcCounterEl.textContent = "Kaart " + (fc.index + 1) + " van " + total;
+        fcProgressFill.style.width = Math.round((fc.index / total) * 100) + "%";
+
+        const chTitle = getChapterTitle(card.chapter);
+        const termFirst = fc.direction === "term-to-def";
+
+        fcFrontChapter.textContent = chTitle;
+        fcBackChapter.textContent = chTitle;
+
+        fcFrontSide.textContent = termFirst ? "Begrip" : "Betekenis";
+        fcFrontSub.textContent = termFirst ? "Begrip" : "Betekenis";
+        fcFrontText.textContent = termFirst ? card.term : card.def;
+
+        fcBackSide.textContent = termFirst ? "Betekenis" : "Begrip";
+        fcBackSub.textContent = termFirst ? "Betekenis" : "Begrip";
+        fcBackText.textContent = termFirst ? card.def : card.term;
+      }
+
+      function flipFcCard() {
+        if (fc.index >= fc.deck.length) return;
+        fc.flipped = !fc.flipped;
+        fcCardInner.classList.toggle("is-flipped", fc.flipped);
+      }
+
+      function gradeFcCard(status) {
+        if (fc.index >= fc.deck.length) return;
+        fc.grades[fc.index] = status;
+        fc.index++;
+        renderFlashcard(true);
+      }
+
+      fcCardInner.addEventListener("click", flipFcCard);
+      document.getElementById("fc-flip-btn").addEventListener("click", flipFcCard);
+      document.getElementById("fc-btn-fout").addEventListener("click", function () { gradeFcCard("red"); });
+      document.getElementById("fc-btn-bijna").addEventListener("click", function () { gradeFcCard("yellow"); });
+      document.getElementById("fc-btn-goed").addEventListener("click", function () { gradeFcCard("green"); });
+
+      document.getElementById("fc-prev-btn").addEventListener("click", function () {
+        if (fc.index > 0) {
+          fc.index--;
+          renderFlashcard(true);
+        }
+      });
+
+      document.getElementById("fc-next-btn").addEventListener("click", function () {
+        if (fc.index < fc.deck.length) {
+          fc.index++;
+          renderFlashcard(true);
+        }
+      });
+
+      document.getElementById("fc-shuffle-btn").addEventListener("click", function () {
+        fc.deck = shuffleArray(fc.deck);
+        fc.index = 0;
+        fc.grades = new Array(fc.deck.length).fill(null);
+        renderFlashcard(true);
+      });
+
+      document.getElementById("fc-dir-chips").addEventListener("click", function (e) {
+        const btn = e.target.closest(".chip");
+        if (!btn) return;
+        fc.direction = btn.dataset.dir;
+        document.querySelectorAll("#fc-dir-chips .chip").forEach(function (c) {
+          c.classList.toggle("active", c === btn);
+        });
+        renderFlashcard(true);
+      });
+
+      document.getElementById("fc-retry-missed-btn").addEventListener("click", function () {
+        const missed = fc.deck.filter(function (_, idx) {
+          return fc.grades[idx] === "red" || fc.grades[idx] === "yellow";
+        });
+        if (missed.length > 0) {
+          initFlashcards(missed);
+        }
+      });
+
+      document.getElementById("fc-restart-btn").addEventListener("click", function () { initFlashcards(); });
+
+      document.addEventListener("keydown", function (e) {
+        if (currentTab !== "flashcards") return;
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          flipFcCard();
+        } else if (e.key === "1") {
+          e.preventDefault();
+          gradeFcCard("red");
+        } else if (e.key === "2") {
+          e.preventDefault();
+          gradeFcCard("yellow");
+        } else if (e.key === "3") {
+          e.preventDefault();
+          gradeFcCard("green");
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (fc.index > 0) {
+            fc.index--;
+            renderFlashcard(true);
+          }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (fc.index < fc.deck.length) {
+            fc.index++;
+            renderFlashcard(true);
+          }
+        }
+      });
+
+      /**
+       * =========================================================================
+       * 10. BEGRIPPENLIJST & ZELFTEST (WAZIG MAKEN)
+       * =========================================================================
+       */
+      const glossary = {
+        chapter: "ALL",
+        search: "",
+        zelftest: false,
+        allSharp: false
+      };
+
+      const listChapterChips = document.getElementById("list-chapter-chips");
+      const listSearchInput = document.getElementById("list-search-input");
+      const zelftestToggleBtn = document.getElementById("zelftest-toggle-btn");
+      const zelftestRevealAllBtn = document.getElementById("zelftest-reveal-all-btn");
+      const listCountText = document.getElementById("list-count-text");
+      const zelftestHint = document.getElementById("zelftest-hint");
+      const glossarySectionsContainer = document.getElementById("glossary-sections-container");
+
+      function renderListChapterChips() {
+        listChapterChips.innerHTML = "";
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "chip" + (glossary.chapter === "ALL" ? " active" : "");
+        allBtn.textContent = "Alles (" + TERMS_DATA.length + ")";
+        allBtn.addEventListener("click", function () {
+          glossary.chapter = "ALL";
+          renderListChapterChips();
+          renderGlossaryList();
+        });
+        listChapterChips.appendChild(allBtn);
+
+        CHAPTERS.forEach(function (ch) {
+          const cnt = TERMS_DATA.filter(function (t) { return t.chapter === ch.id; }).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (glossary.chapter === ch.id ? " active" : "");
+          btn.textContent = ch.title + " (" + cnt + ")";
+          btn.addEventListener("click", function () {
+            glossary.chapter = ch.id;
+            renderListChapterChips();
+            renderGlossaryList();
+          });
+          listChapterChips.appendChild(btn);
+        });
+      }
+
+      function renderGlossaryList() {
+        const q = normalizeText(glossary.search);
+        glossarySectionsContainer.innerHTML = "";
+
+        const chaptersToShow = glossary.chapter === "ALL"
+          ? CHAPTERS
+          : CHAPTERS.filter(function (c) { return c.id === glossary.chapter; });
+
+        let totalShown = 0;
+
+        chaptersToShow.forEach(function (ch) {
+          const items = TERMS_DATA.filter(function (t) {
+            if (t.chapter !== ch.id) return false;
+            if (!q) return true;
+            return normalizeText(t.term).includes(q) || normalizeText(t.def).includes(q);
+          });
+
+          if (items.length === 0) return;
+          totalShown += items.length;
+
+          const section = document.createElement("div");
+          section.className = "chapter-section";
+
+          const header = document.createElement("div");
+          header.className = "chapter-section-header";
+          header.innerHTML = "<span>" + ch.title + "</span><span>" + items.length + " begrippen</span>";
+          section.appendChild(header);
+
+          const box = document.createElement("div");
+          box.className = "glossary-items-box";
+
+          items.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "glossary-row";
+
+            const termDiv = document.createElement("div");
+            termDiv.className = "glossary-term";
+            termDiv.textContent = item.term;
+
+            const defDiv = document.createElement("div");
+            defDiv.className = "glossary-def";
+            defDiv.textContent = item.def;
+
+            if (glossary.zelftest) {
+              row.classList.add("is-zelftest-row");
+              if (!glossary.allSharp) {
+                defDiv.classList.add("is-blurred");
+              }
+              row.addEventListener("click", function () {
+                defDiv.classList.toggle("is-blurred");
+              });
+            }
+
+            row.appendChild(termDiv);
+            row.appendChild(defDiv);
+            box.appendChild(row);
+          });
+
+          section.appendChild(box);
+          glossarySectionsContainer.appendChild(section);
+        });
+
+        listCountText.textContent = totalShown + " begrippen weergegeven";
+
+        if (totalShown === 0) {
+          glossarySectionsContainer.innerHTML =
+            '<p style="color:var(--text-muted); font-size:0.9rem; padding:12px 0;">Geen begrippen gevonden voor deze zoekopdracht.</p>';
+        }
+      }
+
+      listSearchInput.addEventListener("input", function (e) {
+        glossary.search = e.target.value;
+        renderGlossaryList();
+      });
+
+      zelftestToggleBtn.addEventListener("click", function () {
+        glossary.zelftest = !glossary.zelftest;
+        glossary.allSharp = false;
+
+        zelftestToggleBtn.classList.toggle("btn-primary", glossary.zelftest);
+        zelftestToggleBtn.classList.toggle("btn-secondary", !glossary.zelftest);
+        zelftestToggleBtn.textContent = glossary.zelftest ? "Zelftest: Aan" : "Zelftest (wazig maken)";
+
+        zelftestRevealAllBtn.classList.toggle("hidden", !glossary.zelftest);
+        zelftestRevealAllBtn.textContent = "Alles scherp";
+        zelftestHint.classList.toggle("hidden", !glossary.zelftest);
+
+        renderGlossaryList();
+      });
+
+      zelftestRevealAllBtn.addEventListener("click", function () {
+        glossary.allSharp = !glossary.allSharp;
+        zelftestRevealAllBtn.textContent = glossary.allSharp ? "Alles wazig" : "Alles scherp";
+        renderGlossaryList();
+      });
+
+      /**
+       * =========================================================================
+       * 11. PODCAST STUDIO (AUDIOSPELER + 6 AFLEVERINGEN)
+       * =========================================================================
+       */
+      const podAudio = document.getElementById("pod-audio");
+      const podChapterBadge = document.getElementById("pod-chapter-badge");
+      const podCurrentTitle = document.getElementById("pod-current-title");
+      const podCurrentDesc = document.getElementById("pod-current-desc");
+      const podScrubber = document.getElementById("pod-scrubber");
+      const podTimeCurrent = document.getElementById("pod-time-current");
+      const podTimeTotal = document.getElementById("pod-time-total");
+      const podPlayBtn = document.getElementById("pod-play-btn");
+      const podErrorNotice = document.getElementById("pod-error-notice");
+      const podErrorFile = document.getElementById("pod-error-file");
+      const podEpisodesGrid = document.getElementById("pod-episodes-grid");
+
+      let currentEpisodeIdx = 0;
+      let currentPlaybackRate = 1;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "00:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function selectEpisode(idx, autoPlay) {
+        currentEpisodeIdx = idx;
+        const ep = PODCAST_EPISODES[idx];
+
+        podChapterBadge.textContent = "Aflevering " + ep.num + " · " + ep.chapter;
+        podCurrentTitle.textContent = ep.title;
+        podCurrentDesc.textContent = ep.desc;
+        podErrorNotice.classList.add("hidden");
+        podErrorFile.textContent = ep.file;
+
+        podAudio.src = ep.file;
+        podAudio.playbackRate = currentPlaybackRate;
+        podScrubber.value = 0;
+        podTimeCurrent.textContent = "00:00";
+        podTimeTotal.textContent = "00:00";
+        podPlayBtn.textContent = "Afspelen";
+
+        podEpisodesGrid.querySelectorAll(".episode-card").forEach(function (card, i) {
+          card.classList.toggle("active", i === idx);
+        });
+
+        if (autoPlay) {
+          podAudio.play().catch(function () {
+            podErrorNotice.classList.remove("hidden");
+          });
+        }
+      }
+
+      function renderPodcastGrid() {
+        podEpisodesGrid.innerHTML = "";
+        PODCAST_EPISODES.forEach(function (ep, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "episode-card" + (idx === currentEpisodeIdx ? " active" : "");
+          btn.innerHTML =
+            "<div>" +
+            '<div class="ep-card-top">' +
+            '<span class="ep-num">Aflevering ' + ep.num + "</span>" +
+            '<span class="ep-file-tag">' + ep.file + "</span>" +
+            "</div>" +
+            '<div class="ep-title" style="margin-top:8px;">' + ep.title + "</div>" +
+            "</div>" +
+            '<div class="ep-meta">' + ep.desc + "</div>";
+          btn.addEventListener("click", function () { selectEpisode(idx, true); });
+          podEpisodesGrid.appendChild(btn);
+        });
+      }
+
+      podPlayBtn.addEventListener("click", function () {
+        if (podAudio.paused) {
+          podAudio.play().catch(function () {
+            podErrorNotice.classList.remove("hidden");
+          });
+        } else {
+          podAudio.pause();
+        }
+      });
+
+      podAudio.addEventListener("play", function () {
+        podPlayBtn.textContent = "Pauzeren";
+      });
+
+      podAudio.addEventListener("pause", function () {
+        podPlayBtn.textContent = "Afspelen";
+      });
+
+      podAudio.addEventListener("error", function () {
+        podErrorNotice.classList.remove("hidden");
+        podPlayBtn.textContent = "Afspelen";
+      });
+
+      podAudio.addEventListener("loadedmetadata", function () {
+        podTimeTotal.textContent = formatTime(podAudio.duration);
+      });
+
+      podAudio.addEventListener("timeupdate", function () {
+        if (!isFinite(podAudio.duration) || podAudio.duration <= 0) return;
+        podScrubber.value = (podAudio.currentTime / podAudio.duration) * 100;
+        podTimeCurrent.textContent = formatTime(podAudio.currentTime);
+      });
+
+      podScrubber.addEventListener("input", function () {
+        if (!isFinite(podAudio.duration) || podAudio.duration <= 0) return;
+        podAudio.currentTime = (Number(podScrubber.value) / 100) * podAudio.duration;
+      });
+
+      document.getElementById("pod-back15-btn").addEventListener("click", function () {
+        podAudio.currentTime = Math.max(0, podAudio.currentTime - 15);
+      });
+
+      document.getElementById("pod-fwd15-btn").addEventListener("click", function () {
+        const maxDur = isFinite(podAudio.duration) ? podAudio.duration : podAudio.currentTime + 15;
+        podAudio.currentTime = Math.min(maxDur, podAudio.currentTime + 15);
+      });
+
+      document.getElementById("pod-speed-group").addEventListener("click", function (e) {
+        const btn = e.target.closest(".speed-btn");
+        if (!btn) return;
+        currentPlaybackRate = Number(btn.dataset.speed);
+        podAudio.playbackRate = currentPlaybackRate;
+        document.querySelectorAll("#pod-speed-group .speed-btn").forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+
+      /**
+       * =========================================================================
+       * 12. INITIALISATIE BIJ LADEN
+       * =========================================================================
+       */
+      renderQuizChapterChips();
+      initQuiz();
+
+      renderFcChapterChips();
+      initFlashcards();
+
+      renderListChapterChips();
+      renderGlossaryList();
+
+      renderPodcastGrid();
+      selectEpisode(0, false);
+    });
+  </script>
+</body>
+</html>
