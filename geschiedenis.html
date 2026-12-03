@@ -3402,17 +3402,149 @@
     });
  
  </script>
-<footer style="margin-top: 60px; padding: 20px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; font-size: 0.85rem; color: #64748b;">
-  <details style="max-width: 650px; margin: 0 auto; cursor: pointer;">
-    <summary style="font-weight: 600; color: #475569; list-style: none;">
-      &copy; 2026 TS.hv1b.nl – Copyright &amp; Bronvermelding (klik voor info)
-    </summary>
-    <p style="margin-top: 12px; line-height: 1.6; color: #334155; text-align: left; background: white; padding: 14px 18px; border-radius: 8px; border: 1px solid #cbd5e1; cursor: default;">
-      <strong>Bronvermelding &amp; Auteursrecht:</strong><br>
-      De gebruikte begrippen en leerstof op deze pagina zijn gebaseerd op de lesmethode <em>Forum</em>. Alle rechten op het oorspronkelijke lesmateriaal behoren toe aan de uitgever.<br><br>
-      De oefentoetsen, podcasts, vormgeving en achterliggende broncode van dit platform zijn volledig zelf ontwikkeld door de maker van <strong>TS.hv1b.nl</strong> voor educatief gebruik.
-    </p>
-  </details>
+<style>
+  /* Klikbare link onderaan */
+  .copyright-trigger {
+    color: #0b5ed7;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .copyright-trigger:hover {
+    text-decoration: underline;
+  }
+
+  /* Donkere achtergrond van de pop-up */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Het witte pop-up venster zelf */
+  .modal-box {
+    background: #ffffff;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 26px 28px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.18);
+    border-top: 4px solid #0b5ed7;
+    text-align: left;
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.25s ease;
+  }
+  .modal-overlay.open .modal-box {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .modal-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #0f172a;
+  }
+  .modal-close {
+    background: #f1f5f9;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .modal-body {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #334155;
+  }
+  .modal-body p {
+    margin-bottom: 12px;
+  }
+  .modal-btn {
+    margin-top: 8px;
+    width: 100%;
+    background: #0b5ed7;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .modal-btn:hover {
+    background: #094bb0;
+  }
+</style>
+
+<!-- Voettekst onderaan de pagina -->
+<footer style="margin-top: 40px; padding: 20px; text-align: center; font-size: 0.85rem; color: #64748b;">
+  TS.hv1b.nl – Oefenomgeving Geschiedenis (HV1B) • 
+  <a class="copyright-trigger" onclick="openCopyrightModal()">&copy; 2026 Copyright &amp; Bronvermelding</a>
 </footer>
+
+<!-- De pop-up (verborgen tot je klikt) -->
+<div id="copyrightModal" class="modal-overlay" onclick="sluitAlsBuitenKlik(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>&copy; 2026 Bronvermelding &amp; Auteursrecht</h3>
+      <button class="modal-close" onclick="sluitCopyrightModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p>
+        De gebruikte begrippen en leerstof op deze pagina zijn gebaseerd op de lesmethode <strong>Forum</strong>. Alle rechten op het oorspronkelijke lesmateriaal behoren toe aan de uitgever.
+      </p>
+      <p>
+        De oefentoetsen, podcasts, vormgeving en achterliggende broncode van dit platform zijn volledig zelf ontwikkeld door de maker van <strong>TS.hv1b.nl</strong> voor educatief gebruik.
+      </p>
+      <button class="modal-btn" onclick="sluitCopyrightModal()">Sluiten</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openCopyrightModal() {
+    document.getElementById('copyrightModal').classList.add('open');
+  }
+  function sluitCopyrightModal() {
+    document.getElementById('copyrightModal').classList.remove('open');
+  }
+  function sluitAlsBuitenKlik(event) {
+    if (event.target.id === 'copyrightModal') {
+      sluitCopyrightModal();
+    }
+  }
+</script>
+
 </body>
 </html>
