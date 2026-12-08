@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS.hv1b.nl — Oefentoets aanvragen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. BASIS & KLEUREN (STRAKKE SCHOOLPORTAAL-STIJL)
+       ========================================================================== */
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --border: #d1d5db;
+      --border-light: #e5e7eb;
+
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-text: #991b1b;
+
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --success-text: #166534;
+
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --warning-text: #92400e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. TOPBALK (56PX HOOG, KONINGSBLAUW)
+       ========================================================================== */
+    .topbar {
+      width: 100%;
+      height: 56px;
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-link:hover {
+      opacity: 0.9;
+    }
+
+    .back-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==========================================================================
+       3. HOOFDKAART
+       ========================================================================== */
+    .page-main {
+      flex: 1;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      margin: 36px auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      padding: 28px 32px;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        margin: 20px auto;
+        padding: 22px 18px;
+      }
+    }
+
+    .card-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .card-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       4. FORMULIERVELDEN
+       ========================================================================== */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .text-input,
+    .textarea-input,
+    .date-input {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus,
+    .date-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .textarea-input {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    /* Vakken-keuze (Talen & Zaakvakken) */
+    .subject-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .subject-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-category {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .category-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      user-select: none;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .radio-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .radio-card input[type="radio"] {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .radio-card.is-checked {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Dynamische checkboxes bij 'Wat wil je aanvragen?' */
+    .options-placeholder {
+      padding: 14px;
+      background-color: var(--surface-subtle);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .checkbox-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text);
+      user-select: none;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .checkbox-row:hover {
+      border-color: #93c5fd;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin: 2px 0 0;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row.is-checked {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .checkbox-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .checkbox-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .checkbox-desc {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .anders-field {
+      margin-top: 10px;
+      padding-left: 2px;
+    }
+
+    /* Inline foutmelding */
+    .error-banner {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: 6px;
+      color: var(--error-text);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .error-banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    /* Knoppen */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-subtle);
+      border-color: #9ca3af;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       5. BEVESTIGINGSBOX NA VERZENDEN
+       ========================================================================== */
+    .confirm-box {
+      padding: 15px 17px;
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 6px;
+      color: var(--success-text);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .confirm-box.is-offline {
+      background-color: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .confirm-box strong {
+      font-weight: 700;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    .summary-table tr:last-child th,
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .summary-table th {
+      width: 36%;
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .summary-table td {
+      color: var(--text);
+    }
+
+    .summary-table ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .fallback-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .action-grid .btn {
+      font-size: 0.88rem;
+      padding: 10px 12px;
+    }
+
+    /* ==========================================================================
+       6. FOOTER
+       ========================================================================== */
+    .page-footer {
+      width: 100%;
+      text-align: center;
+      padding: 16px 16px 26px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBALK -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">TS.hv1b.nl</a>
+      <a href="index.html" class="back-link">&larr; Terug naar hoofdpagina</a>
+    </div>
+  </header>
+
+  <!-- HOOFDCONTAINER -->
+  <main class="page-main">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="card-title">Oefentoets aanvragen</h1>
+        <p class="card-subtitle">Kies het vak, vul de toetsstof in en vink aan wat je in de oefentoets wilt.</p>
+      </div>
+
+      <!-- FORMULIER -->
+      <form id="aanvraag-form" novalidate>
+        <!-- 1. Jouw naam (optioneel) -->
+        <div class="field-group">
+          <div class="field-header">
+            <label for="naam-input" class="field-label">Jouw naam (optioneel)</label>
+          </div>
+          <input
+            type="text"
+            id="naam-input"
+            name="naam"
+            class="text-input"
+            placeholder="Bijv. Erik (:"
+            autocomplete="given-name"
+          />
+        </div>
+
+        <!-- 2. Vak -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label">Vak</span>
+            <span class="field-hint">Verplicht</span>
+          </div>
+
+          <div class="subject-columns">
+            <!-- Talen -->
+            <div class="subject-category">
+              <div class="category-name">Talen</div>
+              <div class="radio-stack" id="talen-list"></div>
+            </div>
+
+            <!-- Zaakvakken -->
+            <div class="subject-category">
+              <div class="category-name">Zaakvakken</div>
+              <div class="radio-stack" id="zaakvakken-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Welke hoofdstukken of stof? -->
+        <div class="field-group">
+          <div class="field-header">
+            <label for="stof-input" class="field-label">Welke hoofdstukken of stof?</label>
+            <span class="field-hint">Verplicht</span>
+          </div>
+          <input
+            type="text"
+            id="stof-input"
+            name="stof"
+            class="text-input"
+            placeholder="Bijv. Hoofdstuk 3 en 4, of woordenlijst A t/m D"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- 4. Wat wil je in de oefentoets? -->
+        <div class="field-group">
+          <div class="field-header">
+            <span class="field-label">Wat wil je in de oefentoets?</span>
+            <span class="field-hint" id="opties-sublabel">Kies eerst een vak</span>
+          </div>
+
+          <div id="opties-container">
+            <div class="options-placeholder">
+              Selecteer hierboven eerst een vak om de beschikbare opties te bekijken.
+            </div>
+          </div>
+
+          <div id="anders-container" class="anders-field hidden">
+            <input
+              type="text"
+              id="anders-input"
+              class="text-input"
+              placeholder="Typ hier wat je nog meer wilt..."
+              aria-label="Toelichting bij Anders"
+            />
+          </div>
+        </div>
+
+        <!-- Inline foutmelding -->
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+        <!-- Verzendknop -->
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Aanvraag versturen</button>
+      </form>
+
+      <!-- BEVESTIGING NA VERZENDEN -->
+      <div id="bevestiging-weergave" class="hidden">
+        <div class="confirm-box" id="confirm-status-box"></div>
+
+        <table class="summary-table" id="samenvatting-tabel"></table>
+
+        <div class="fallback-label">Direct e-mailen of kopiëren:</div>
+        <div class="action-grid">
+          <a href="#" target="_blank" rel="noopener noreferrer" id="gmail-btn" class="btn btn-primary">
+            Open in Gmail (web)
+          </a>
+          <a href="#" id="mailto-btn" class="btn btn-secondary">
+            Open in Mail-app
+          </a>
+          <button type="button" id="kopieer-btn" class="btn btn-secondary">
+            Kopieer tekst
+          </button>
+          <button type="button" id="opnieuw-btn" class="btn btn-secondary">
+            Nog een aanvraag doen
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    TS.hv1b.nl &mdash; Klas HV1B
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. CONFIGURATIE VAKKEN EN OPTIES
+         ======================================================================== */
+      const ONTVANGER = "lenhalma23@gmail.com";
+      const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + ONTVANGER;
+
+      const VAKKEN = [
+        { id: "nederlands", naam: "Nederlands", categorie: "Talen" },
+        { id: "engels", naam: "Engels", categorie: "Talen" },
+        { id: "frans", naam: "Frans", categorie: "Talen" },
+        { id: "aardrijkskunde", naam: "Aardrijkskunde", categorie: "Zaakvakken" },
+        { id: "biologie", naam: "Biologie", categorie: "Zaakvakken" },
+        { id: "geschiedenis", naam: "Geschiedenis", categorie: "Zaakvakken" }
+      ];
+
+      const OPTIES_PER_CATEGORIE = {
+        Talen: [
+          {
+            id: "flashcards",
+            label: "Flashcards",
+            beschrijving: "Snel woordjes en vertalingen oefenen"
+          },
+          {
+            id: "woordenlijst",
+            label: "Woordenlijst",
+            beschrijving: "Overzichtelijke lijst met alle woordjes en betekenissen"
+          },
+          {
+            id: "anders",
+            label: "Anders...",
+            beschrijving: "Eigen wens invullen"
+          }
+        ],
+        Zaakvakken: [
+          {
+            id: "podcast",
+            label: "Samenvatting in podcastvorm",
+            beschrijving: "De teksten en stof rustig samengevat alsof je naar een podcast luistert"
+          },
+          {
+            id: "oefentoets",
+            label: "Oefentoets",
+            beschrijving: "Meerkeuze- en open vragen om jezelf te testen"
+          },
+          {
+            id: "flashcards",
+            label: "Flashcards",
+            beschrijving: "Begrippen en feiten snel herhalen"
+          },
+          {
+            id: "begrippenlijst",
+            label: "Woordenlijst / Begrippenlijst",
+            beschrijving: "Alle belangrijke begrippen met uitleg op een rij"
+          },
+          {
+            id: "anders",
+            label: "Anders...",
+            beschrijving: "Eigen wens invullen"
+          }
+        ]
+      };
+
+      /* ========================================================================
+         2. DOM-ELEMENTEN
+         ======================================================================== */
+      const form = document.getElementById("aanvraag-form");
+      const naamInput = document.getElementById("naam-input");
+      const talenList = document.getElementById("talen-list");
+      const zaakvakkenList = document.getElementById("zaakvakken-list");
+      const stofInput = document.getElementById("stof-input");
+      const optiesSublabel = document.getElementById("opties-sublabel");
+      const optiesContainer = document.getElementById("opties-container");
+      const andersContainer = document.getElementById("anders-container");
+      const andersInput = document.getElementById("anders-input");
+      const errorBanner = document.getElementById("error-banner");
+      const submitBtn = document.getElementById("submit-btn");
+
+      const bevestigingWeergave = document.getElementById("bevestiging-weergave");
+      const confirmStatusBox = document.getElementById("confirm-status-box");
+      const samenvattingTabel = document.getElementById("samenvatting-tabel");
+      const gmailBtn = document.getElementById("gmail-btn");
+      const mailtoBtn = document.getElementById("mailto-btn");
+      const kopieerBtn = document.getElementById("kopieer-btn");
+      const opnieuwBtn = document.getElementById("opnieuw-btn");
+
+      let huidigVak = null;
+      let laatsteEmailTekst = "";
+
+      /* ========================================================================
+         3. VAKKEN RENDEREN EN SELECTEREN
+         ======================================================================== */
+      function renderVakken() {
+        talenList.innerHTML = "";
+        zaakvakkenList.innerHTML = "";
+
+        VAKKEN.forEach(function (vak) {
+          const label = document.createElement("label");
+          label.className = "radio-card";
+          label.dataset.vakId = vak.id;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "vak";
+          radio.value = vak.id;
+
+          const tekst = document.createElement("span");
+          tekst.textContent = vak.naam;
+
+          label.appendChild(radio);
+          label.appendChild(tekst);
+
+          radio.addEventListener("change", function () {
+            selecteerVak(vak.id);
+          });
+
+          if (vak.categorie === "Talen") {
+            talenList.appendChild(label);
+          } else {
+            zaakvakkenList.appendChild(label);
+          }
+        });
+      }
+
+      function selecteerVak(vakId) {
+        const gevonden = VAKKEN.find(function (v) {
+          return v.id === vakId;
+        });
+        if (!gevonden) return;
+
+        huidigVak = gevonden;
+
+        document.querySelectorAll(".radio-card").forEach(function (card) {
+          const isMatch = card.dataset.vakId === vakId;
+          card.classList.toggle("is-checked", isMatch);
+          const radio = card.querySelector("input[type='radio']");
+          if (radio) radio.checked = isMatch;
+        });
+
+        renderOptiesVoorCategorie(gevonden.categorie);
+        verbergFoutmelding();
+      }
+
+      /* ========================================================================
+         4. DYNAMISCHE OPTIES PER CATEGORIE (TALEN / ZAAKVAKKEN)
+         ======================================================================== */
+      function renderOptiesVoorCategorie(categorie) {
+        const lijst = OPTIES_PER_CATEGORIE[categorie] || [];
+        optiesSublabel.textContent = "Opties voor " + categorie;
+
+        andersContainer.classList.add("hidden");
+        andersInput.value = "";
+
+        const stack = document.createElement("div");
+        stack.className = "checkbox-stack";
+
+        lijst.forEach(function (optie) {
+          const row = document.createElement("label");
+          row.className = "checkbox-row";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.name = "opties";
+          checkbox.value = optie.id;
+          checkbox.dataset.label = optie.label;
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "checkbox-text-wrap";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "checkbox-title";
+          titleSpan.textContent = optie.label;
+
+          const descSpan = document.createElement("span");
+          descSpan.className = "checkbox-desc";
+          descSpan.textContent = optie.beschrijving;
+
+          textWrap.appendChild(titleSpan);
+          textWrap.appendChild(descSpan);
+
+          row.appendChild(checkbox);
+          row.appendChild(textWrap);
+
+          checkbox.addEventListener("change", function () {
+            row.classList.toggle("is-checked", checkbox.checked);
+
+            if (optie.id === "anders") {
+              if (checkbox.checked) {
+                andersContainer.classList.remove("hidden");
+                andersInput.focus();
+              } else {
+                andersContainer.classList.add("hidden");
+                andersInput.value = "";
+              }
+            }
+          });
+
+          stack.appendChild(row);
+        });
+
+        optiesContainer.innerHTML = "";
+        optiesContainer.appendChild(stack);
+      }
+
+      /* ========================================================================
+         5. VALIDATIE & ACHTERGROND-EMAILVERZENDING
+         ======================================================================== */
+      function toonFoutmelding(fouten) {
+        if (!fouten.length) {
+          verbergFoutmelding();
+          return;
+        }
+        const items = fouten.map(function (f) {
+          return "<li>" + escapeHtml(f) + "</li>";
+        }).join("");
+        errorBanner.innerHTML = "Controleer de volgende punten:<ul>" + items + "</ul>";
+        errorBanner.classList.remove("hidden");
+      }
+
+      function verbergFoutmelding() {
+        errorBanner.classList.add("hidden");
+        errorBanner.innerHTML = "";
+      }
+
+      function escapeHtml(tekst) {
+        const div = document.createElement("div");
+        div.textContent = tekst;
+        return div.innerHTML;
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const fouten = [];
+        const naam = naamInput.value.trim();
+        const stof = stofInput.value.trim();
+
+        if (!huidigVak) {
+          fouten.push("Kies eerst een vak.");
+        }
+
+        if (!stof) {
+          fouten.push("Vul in welke hoofdstukken of stof je wilt oefenen.");
+        }
+
+        const aangevinkt = Array.from(
+          optiesContainer.querySelectorAll("input[type='checkbox']:checked")
+        );
+
+        if (huidigVak && aangevinkt.length === 0) {
+          fouten.push("Vink minimaal één onderdeel aan bij 'Wat wil je in de oefentoets?'.");
+        }
+
+        const andersGekozen = aangevinkt.some(function (cb) {
+          return cb.value === "anders";
+        });
+        const andersTekst = andersInput.value.trim();
+
+        if (andersGekozen && !andersTekst) {
+          fouten.push("Typ bij 'Anders...' wat je nog meer wilt.");
+        }
+
+        if (fouten.length > 0) {
+          toonFoutmelding(fouten);
+          return;
+        }
+
+        verbergFoutmelding();
+
+        const gekozenLabels = aangevinkt.map(function (cb) {
+          if (cb.value === "anders") {
+            return "Anders: " + andersTekst;
+          }
+          return cb.dataset.label;
+        });
+
+        const naamWeergave = naam || "Niet opgegeven";
+        const onderwerp = "Oefentoets aanvraag TS.hv1b.nl - " + huidigVak.naam;
+
+        const bodyRegels = [
+          "Nieuwe aanvraag via TS.hv1b.nl (Klas HV1B)",
+          "",
+          "Naam: " + naamWeergave,
+          "Vak: " + huidigVak.naam + " (" + huidigVak.categorie + ")",
+          "Hoofdstukken of stof: " + stof,
+          "",
+          "Wat wil je in de oefentoets:",
+          ...gekozenLabels.map(function (item) {
+            return "- " + item;
+          })
+        ];
+        const bodyTekst = bodyRegels.join("\n");
+
+        laatsteEmailTekst = "Aan: " + ONTVANGER + "\nOnderwerp: " + onderwerp + "\n\n" + bodyTekst;
+
+        const encodedSubject = encodeURIComponent(onderwerp);
+        const encodedBody = encodeURIComponent(bodyTekst);
+
+        const mailtoUrl = "mailto:" + ONTVANGER + "?subject=" + encodedSubject + "&body=" + encodedBody;
+        const gmailUrl =
+          "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+          encodeURIComponent(ONTVANGER) +
+          "&su=" +
+          encodedSubject +
+          "&body=" +
+          encodedBody;
+
+        mailtoBtn.href = mailtoUrl;
+        gmailBtn.href = gmailUrl;
+
+        // Knop op 'Bezig met versturen...' zetten
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Bezig met versturen...";
+
+        let verzondenViaAchtergrond = false;
+
+        try {
+          if (window.location.protocol !== "file:") {
+            const response = await fetch(FORMSUBMIT_ENDPOINT, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                _subject: onderwerp,
+                Naam: naamWeergave,
+                Vak: huidigVak.naam,
+                Categorie: huidigVak.categorie,
+                Stof: stof,
+                Gekozen_onderdelen: gekozenLabels.join(", "),
+                Anders_toelichting: andersGekozen ? andersTekst : "-"
+              })
+            });
+
+            if (response.ok) {
+              verzondenViaAchtergrond = true;
+            }
+          }
+        } catch (err) {
+          verzondenViaAchtergrond = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Aanvraag versturen";
+        }
+
+        if (verzondenViaAchtergrond) {
+          confirmStatusBox.classList.remove("is-offline");
+          confirmStatusBox.innerHTML =
+            "<strong>Aanvraag verzonden!</strong> Je aanvraag is op de achtergrond verstuurd naar <strong>" +
+            escapeHtml(ONTVANGER) +
+            "</strong>. Je hoeft niets meer te doen, of je kunt hieronder nog een kopie openen.";
+        } else {
+          confirmStatusBox.classList.add("is-offline");
+          confirmStatusBox.innerHTML =
+            "<strong>Bijna klaar!</strong> Omdat deze pagina lokaal of zonder verbinding is geopend, kon de e-mail niet automatisch op de achtergrond worden verstuurd. Klik hieronder op <strong>Open in Gmail (web)</strong> of <strong>Open in Mail-app</strong> om je aanvraag direct naar <strong>" +
+            escapeHtml(ONTVANGER) +
+            "</strong> te sturen.";
+        }
+
+        const optiesHtml =
+          "<ul>" +
+          gekozenLabels
+            .map(function (item) {
+              return "<li>" + escapeHtml(item) + "</li>";
+            })
+            .join("") +
+          "</ul>";
+
+        samenvattingTabel.innerHTML =
+          "<tr><th>Ontvanger</th><td>" + escapeHtml(ONTVANGER) + "</td></tr>" +
+          "<tr><th>Jouw naam</th><td>" + escapeHtml(naamWeergave) + "</td></tr>" +
+          "<tr><th>Vak</th><td>" + escapeHtml(huidigVak.naam) + " (" + escapeHtml(huidigVak.categorie) + ")</td></tr>" +
+          "<tr><th>Hoofdstukken of stof</th><td>" + escapeHtml(stof) + "</td></tr>" +
+          "<tr><th>Gekozen onderdelen</th><td>" + optiesHtml + "</td></tr>";
+
+        form.classList.add("hidden");
+        bevestigingWeergave.classList.remove("hidden");
+      });
+
+      /* ========================================================================
+         6. KOPIEER- EN RESETKNOPPEN
+         ======================================================================== */
+      kopieerBtn.addEventListener("click", function () {
+        if (!laatsteEmailTekst) return;
+
+        const origineleTekst = "Kopieer tekst";
+
+        function bevestigKopie() {
+          kopieerBtn.textContent = "Gekopieerd";
+          setTimeout(function () {
+            kopieerBtn.textContent = origineleTekst;
+          }, 2000);
+        }
+
+        fallbackCopy(laatsteEmailTekst, bevestigKopie);
+      });
+
+      function fallbackCopy(tekst, callback) {
+        const hulpTextarea = document.createElement("textarea");
+        hulpTextarea.value = tekst;
+        hulpTextarea.style.position = "fixed";
+        hulpTextarea.style.left = "-9999px";
+        document.body.appendChild(hulpTextarea);
+        hulpTextarea.select();
+        try {
+          document.execCommand("copy");
+          callback();
+        } catch (err) {
+          // Kopiëren niet ondersteund
+        }
+        document.body.removeChild(hulpTextarea);
+      }
+
+      opnieuwBtn.addEventListener("click", function () {
+        form.reset();
+        huidigVak = null;
+        verbergFoutmelding();
+
+        document.querySelectorAll(".radio-card").forEach(function (card) {
+          card.classList.remove("is-checked");
+        });
+
+        optiesSublabel.textContent = "Kies eerst een vak";
+        optiesContainer.innerHTML =
+          '<div class="options-placeholder">Selecteer hierboven eerst een vak om de beschikbare opties te bekijken.</div>';
+        andersContainer.classList.add("hidden");
+        andersInput.value = "";
+
+        bevestigingWeergave.classList.add("hidden");
+        form.classList.remove("hidden");
+      });
+
+      /* ========================================================================
+         7. INITIALISATIE & URL-PARAMETER (?vak=...)
+         ======================================================================== */
+      renderVakken();
+
+      const params = new URLSearchParams(window.location.search);
+      const vakParam = (params.get("vak") || "").trim().toLowerCase();
+      if (vakParam) {
+        selecteerVak(vakParam);
+      }
+    })();
+  </script>
+</body>
+</html>
